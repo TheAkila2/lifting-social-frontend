@@ -210,10 +210,10 @@ export default function SportsMediaPage() {
                     href={gallery.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 border border-zinc-200 text-zinc-700 rounded-lg text-sm font-semibold hover:bg-zinc-50 hover:border-zinc-300 transition-colors mt-auto"
+                    className="group/link inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-zinc-900 hover:text-brand-accent transition-colors mt-auto pt-4 border-t border-zinc-100"
                   >
                     Go to Album
-                    <ExternalLink className="w-4 h-4" />
+                    <ExternalLink className="w-3.5 h-3.5 group-hover/link:translate-x-0.5 transition-transform" />
                   </a>
                 </div>
               </motion.div>

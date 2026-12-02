@@ -32,15 +32,15 @@ function ArticleCard({ article }: { article: Article }) {
   return (
     <Link
       href={`/articles/${article.slug}`}
-      className="group bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1"
+      className="group bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:border-zinc-200 transition-colors"
     >
-      <div className="relative aspect-[16/10] bg-zinc-100 overflow-hidden">
+      <div className="relative aspect-square bg-zinc-100 overflow-hidden">
         {image ? (
           <Image
             src={image}
             alt={article.title}
             fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
+            className="object-cover"
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           />
         ) : (
@@ -49,17 +49,17 @@ function ArticleCard({ article }: { article: Article }) {
           </div>
         )}
       </div>
-      <div className="p-5">
+      <div className="p-3 sm:p-5">
         {article.category && (
-          <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400">{article.category}</span>
+          <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-widest text-zinc-400">{article.category}</span>
         )}
-        <h3 className="font-display text-lg font-bold text-zinc-900 group-hover:text-brand-accent transition-colors line-clamp-2 leading-tight mt-1.5 mb-2">
+        <h3 className="font-display text-sm sm:text-lg font-bold text-zinc-900 group-hover:text-brand-accent transition-colors line-clamp-2 leading-tight mt-1 sm:mt-1.5 mb-1.5 sm:mb-2">
           {article.title}
         </h3>
         {article.excerpt && (
-          <p className="text-sm text-zinc-500 line-clamp-2 mb-3">{article.excerpt}</p>
+          <p className="hidden sm:block text-sm text-zinc-500 line-clamp-2 mb-3">{article.excerpt}</p>
         )}
-        <span className="text-xs text-zinc-400">{formatDate(article.published_at)}</span>
+        <span className="text-[10px] sm:text-xs text-zinc-400">{formatDate(article.published_at)}</span>
       </div>
     </Link>
   )
@@ -126,9 +126,9 @@ export default function ArticlesPage() {
 
       <section className="container mx-auto px-4 py-10 sm:py-14 max-w-6xl">
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="aspect-[4/3] bg-zinc-100 rounded-2xl animate-pulse" />
+              <div key={i} className="aspect-square bg-zinc-100 rounded-2xl animate-pulse" />
             ))}
           </div>
         ) : articles.length === 0 ? (
@@ -143,13 +143,13 @@ export default function ArticlesPage() {
                 href={`/articles/${featured.slug}`}
                 className="group grid md:grid-cols-2 gap-6 md:gap-10 items-center mb-12 pb-12 border-b border-zinc-100"
               >
-                <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-zinc-100">
+                <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-zinc-100">
                   {(featured.cover_image || featured.image) ? (
                     <Image
                       src={(featured.cover_image || featured.image) as string}
                       alt={featured.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                       sizes="(min-width: 768px) 50vw, 100vw"
                     />
                   ) : (
@@ -171,7 +171,7 @@ export default function ArticlesPage() {
               </Link>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {gridArticles.map((article) => (
                 <ArticleCard key={article.id} article={article} />
               ))}

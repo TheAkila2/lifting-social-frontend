@@ -59,7 +59,7 @@ export default function RelatedArticles({ slug, limit = 4 }: RelatedArticlesProp
         Related Articles
       </h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         {articles.map((article, index) => {
           const image = article.cover_image || article.image
           return (
@@ -72,15 +72,15 @@ export default function RelatedArticles({ slug, limit = 4 }: RelatedArticlesProp
             >
               <Link
                 href={`/articles/${article.slug}`}
-                className="group block bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1 h-full"
+                className="group block bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:border-zinc-200 transition-colors h-full"
               >
-                <div className="relative aspect-[16/10] bg-zinc-100 overflow-hidden">
+                <div className="relative aspect-square bg-zinc-100 overflow-hidden">
                   {image ? (
                     <Image
                       src={image}
                       alt={article.title}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover"
                       sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
                     />
                   ) : (
@@ -89,11 +89,14 @@ export default function RelatedArticles({ slug, limit = 4 }: RelatedArticlesProp
                     </div>
                   )}
                 </div>
-                <div className="p-4">
-                  <h3 className="font-display font-semibold text-sm text-zinc-900 line-clamp-2 mb-1.5 group-hover:text-brand-accent transition-colors">
+                <div className="p-2.5 sm:p-4">
+                  <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 line-clamp-2 mb-1 group-hover:text-brand-accent transition-colors">
                     {article.title}
                   </h3>
-                  <span className="text-xs text-zinc-400">{formatDate(article.published_at)}</span>
+                  {article.excerpt && (
+                    <p className="text-[10px] sm:text-xs text-zinc-500 line-clamp-1 sm:line-clamp-2 mb-1 sm:mb-1.5">{article.excerpt}</p>
+                  )}
+                  <span className="text-[10px] sm:text-xs text-zinc-400">{formatDate(article.published_at)}</span>
                 </div>
               </Link>
             </motion.div>

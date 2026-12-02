@@ -102,7 +102,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
     <div className="min-h-screen bg-white pt-10 sm:pt-14 pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="container mx-auto px-4 max-w-3xl">
+      <div className="container mx-auto px-4 max-w-5xl">
         <Link
           href="/articles"
           className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 transition-colors mb-6"
@@ -110,24 +110,28 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Articles
         </Link>
 
-        {article.category && (
-          <span className="text-xs font-semibold uppercase tracking-widest text-red-600">{article.category}</span>
-        )}
-        <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-zinc-900 leading-tight mt-2 mb-3">
-          {article.title}
-        </h1>
-        <p className="text-sm text-zinc-400 mb-8">{formatDate(article.published_at)}</p>
+        <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-start mb-8">
+          {image && (
+            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-zinc-100">
+              <Image src={image} alt={article.title} fill className="object-cover" sizes="(min-width: 768px) 50vw, 100vw" priority />
+            </div>
+          )}
 
-        {image && (
-          <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-zinc-100 mb-8">
-            <Image src={image} alt={article.title} fill className="object-cover" sizes="(min-width: 768px) 768px, 100vw" priority />
+          <div className={image ? '' : 'md:col-span-2'}>
+            {article.category && (
+              <span className="text-xs font-semibold uppercase tracking-widest text-red-600">{article.category}</span>
+            )}
+            <h1 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-zinc-900 leading-tight mt-2 mb-3">
+              {article.title}
+            </h1>
+            <p className="text-sm text-zinc-400 mb-6">{formatDate(article.published_at)}</p>
+
+            <div className="prose prose-zinc max-w-none">
+              {(article.content || '').split('\n').filter(Boolean).map((paragraph, i) => (
+                <p key={i} className="text-zinc-700 leading-relaxed mb-4">{paragraph}</p>
+              ))}
+            </div>
           </div>
-        )}
-
-        <div className="prose prose-zinc max-w-none mb-8">
-          {(article.content || '').split('\n').filter(Boolean).map((paragraph, i) => (
-            <p key={i} className="text-zinc-700 leading-relaxed mb-4">{paragraph}</p>
-          ))}
         </div>
 
         {gallery.length > 0 && (

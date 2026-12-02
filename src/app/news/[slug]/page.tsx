@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = article.seo_title || article.title
   const description = article.seo_description || article.excerpt || article.content?.slice(0, 160) || ''
   const image = article.cover_image || article.image
-  const url = `${SITE_URL}/articles/${article.slug}`
+  const url = `${SITE_URL}/news/${article.slug}`
 
   return {
     title,
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ArticleDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function NewsDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
   const article = await getArticle(slug)
 
@@ -95,7 +95,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
     datePublished: article.published_at,
     author: { '@type': 'Organization', name: 'Lifting Social' },
     publisher: { '@type': 'Organization', name: 'Lifting Social' },
-    mainEntityOfPage: `${SITE_URL}/articles/${article.slug}`,
+    mainEntityOfPage: `${SITE_URL}/news/${article.slug}`,
   }
 
   return (
@@ -104,10 +104,10 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
 
       <div className="container mx-auto px-4 max-w-5xl">
         <Link
-          href="/articles"
+          href="/news"
           className="inline-flex items-center gap-1.5 text-sm text-zinc-500 hover:text-zinc-900 transition-colors mb-6"
         >
-          <ArrowLeft className="w-3.5 h-3.5" /> Back to Articles
+          <ArrowLeft className="w-3.5 h-3.5" /> Back to News
         </Link>
 
         <div className="grid md:grid-cols-2 gap-8 md:gap-10 items-start mb-8">
@@ -151,7 +151,7 @@ export default async function ArticleDetailPage({ params }: { params: Promise<{ 
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-900 underline underline-offset-2 hover:text-brand-accent transition-colors mb-4"
           >
-            View Original Facebook Post <ExternalLink className="w-3.5 h-3.5" />
+            View Original Post <ExternalLink className="w-3.5 h-3.5" />
           </a>
         )}
 

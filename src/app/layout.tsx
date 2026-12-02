@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, IBM_Plex_Sans, Outfit, Archivo } from 'next/font/google'
+import { Inter, IBM_Plex_Sans, Outfit, Archivo, Montserrat } from 'next/font/google'
 import './globals.css'
 import AnnouncementBar from '@/components/layout/AnnouncementBar'
 import Navbar from '@/components/layout/Navbar'
@@ -36,6 +36,13 @@ const archivo = Archivo({
   display: 'swap',
 })
 
+const montserrat = Montserrat({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-montserrat',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'Premium Gear for Champions',
   description:
@@ -64,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable} ${ibmPlexSans.variable} ${archivo.variable}`}>
+    <html lang="en" className={`${inter.variable} ${outfit.variable} ${ibmPlexSans.variable} ${archivo.variable} ${montserrat.variable}`}>
       <body className={`${inter.className} antialiased bg-white text-slate-900`}>
         <Providers>
           <AnnouncementBar />

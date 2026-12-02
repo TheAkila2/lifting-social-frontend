@@ -17,7 +17,7 @@ export default function AnnouncementBar() {
         <div className="flex shrink-0 gap-8 sm:gap-16 mx-4 sm:mx-8">
           {[...Array(8)].map((_, i) => (
             <span key={`2-${i}`} className="font-nav font-bold text-xs sm:text-sm tracking-[0.2em] uppercase flex items-center gap-4 sm:gap-8">
-              {i % 2 === 0 ? "LIFTING SOCIAL" : "BEAST MODE MERCH"}
+              {i % 2 === 0 ? "LIFTING SOCIAL" : "Empowering Sri Lankan Weightlifting"}
             </span>
           ))}
         </div>

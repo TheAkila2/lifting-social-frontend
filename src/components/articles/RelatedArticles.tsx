@@ -71,7 +71,7 @@ export default function RelatedArticles({ slug, limit = 4 }: RelatedArticlesProp
               transition={{ duration: 0.4, delay: index * 0.05 }}
             >
               <Link
-                href={`/articles/${article.slug}`}
+                href={`/news/${article.slug}`}
                 className="group block bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:border-zinc-200 transition-colors h-full"
               >
                 <div className="relative aspect-square bg-zinc-100 overflow-hidden">

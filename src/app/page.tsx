@@ -2,6 +2,7 @@ import Hero from '@/components/home/Hero'
 import MissionSection from '@/components/home/MissionSection'
 import LiveNowSection from '@/components/home/LiveNowSection'
 import FeaturedProducts from '@/components/home/FeaturedProducts'
+import ReadArticlesSection from '@/components/home/ReadArticlesSection'
 import NationalsFeatureSection from '@/components/home/NationalsFeatureSection'
 
 export default function HomePage() {
@@ -11,6 +12,7 @@ export default function HomePage() {
       <MissionSection />
       <LiveNowSection />
       <FeaturedProducts />
+      <ReadArticlesSection />
       <NationalsFeatureSection />
     </div>
   )

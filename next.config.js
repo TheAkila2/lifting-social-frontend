@@ -28,6 +28,12 @@ const nextConfig = {
   experimental: {
     optimizeCss: true,
   },
+  async redirects() {
+    return [
+      { source: '/articles', destination: '/news', permanent: true },
+      { source: '/articles/:slug', destination: '/news/:slug', permanent: true },
+    ]
+  },
 }
 
 module.exports = nextConfig

@@ -31,7 +31,7 @@ function ArticleCard({ article }: { article: Article }) {
   const image = article.cover_image || article.image
   return (
     <Link
-      href={`/articles/${article.slug}`}
+      href={`/news/${article.slug}`}
       className="group bg-white rounded-2xl overflow-hidden border border-zinc-100 shadow-soft hover:border-zinc-200 transition-colors"
     >
       <div className="relative aspect-square bg-zinc-100 overflow-hidden">
@@ -65,7 +65,7 @@ function ArticleCard({ article }: { article: Article }) {
   )
 }
 
-export default function ArticlesPage() {
+export default function NewsPage() {
   const [articles, setArticles] = useState<Article[]>([])
   const [loading, setLoading] = useState(true)
   const [page, setPage] = useState(1)
@@ -115,7 +115,7 @@ export default function ArticlesPage() {
             className="text-center max-w-2xl mx-auto"
           >
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-3 sm:mb-4">
-              Articles
+              LiftingSocial News
             </h1>
             <p className="text-sm sm:text-base md:text-lg text-zinc-400">
               News, updates, and stories from Sri Lanka&apos;s weightlifting community
@@ -140,7 +140,7 @@ export default function ArticlesPage() {
           <>
             {featured && (
               <Link
-                href={`/articles/${featured.slug}`}
+                href={`/news/${featured.slug}`}
                 className="group grid md:grid-cols-2 gap-6 md:gap-10 items-center mb-12 pb-12 border-b border-zinc-100"
               >
                 <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-zinc-100">

@@ -37,8 +37,8 @@ const staticRoutes: { path: string; changeFrequency: SitemapEntry['changeFrequen
   { path: '/events', changeFrequency: 'weekly', priority: 0.9 },
   { path: '/live', changeFrequency: 'daily', priority: 0.8 },
 
-  // Articles
-  { path: '/articles', changeFrequency: 'daily', priority: 0.8 },
+  // News
+  { path: '/news', changeFrequency: 'daily', priority: 0.8 },
 
   // Sports media
   { path: '/sports-media', changeFrequency: 'weekly', priority: 0.8 },
@@ -152,7 +152,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const slug = a?.slug
     if (!slug) return []
     const entry: SitemapEntry = {
-      url: `${SITE_URL}/articles/${slug}`,
+      url: `${SITE_URL}/news/${slug}`,
       lastModified: pickDate(a?.updated_at ?? a?.published_at),
       changeFrequency: 'monthly',
       priority: 0.6,

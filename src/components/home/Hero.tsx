@@ -52,11 +52,13 @@ function parseSlideLink(raw: string): { url: string; external: boolean } {
 
 export default function Hero() {
   const router = useRouter()
-  const [slides, setSlides] = React.useState<HeroSlide[]>([])
+  const [manualSlides, setManualSlides] = React.useState<HeroSlide[]>([])
+  const [articleSlides, setArticleSlides] = React.useState<HeroSlide[]>([])
   const [loaded, setLoaded] = React.useState(false)
   const [index, setIndex] = React.useState(0)
   const [paused, setPaused] = React.useState(false)
   const [stage, setStage] = React.useState<StageMetrics>(STAGE_DESKTOP)
+  const slides = React.useMemo(() => [...manualSlides, ...articleSlides], [manualSlides, articleSlides])
   const count = slides.length
 
   React.useEffect(() => {
@@ -78,7 +80,7 @@ export default function Hero() {
         if (!res.ok) throw new Error('Failed to load hero slides')
         const json = await res.json()
         const items: HeroSlide[] = Array.isArray(json?.data) ? json.data : []
-        if (!cancelled) setSlides(items)
+        if (!cancelled) setManualSlides(items)
       } catch (err) {
         console.warn('Hero carousel fetch failed', err)
       } finally {
@@ -86,6 +88,34 @@ export default function Hero() {
       }
     }
     fetchSlides()
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  // Appends the 5 latest published articles as extra slides, on top of the
+  // manually-uploaded ones above - failures here never block manual slides.
+  React.useEffect(() => {
+    let cancelled = false
+    const fetchArticleSlides = async () => {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/articles?limit=5`)
+        if (!res.ok) throw new Error('Failed to load latest articles')
+        const json = await res.json()
+        const articles: any[] = Array.isArray(json?.data) ? json.data : []
+        const items: HeroSlide[] = articles
+          .filter((a) => a.cover_image || a.image)
+          .map((a) => ({
+            id: `article-${a.id}`,
+            image_url: a.cover_image || a.image,
+            link_url: `/news/${a.slug}`,
+          }))
+        if (!cancelled) setArticleSlides(items)
+      } catch (err) {
+        console.warn('Hero article slides fetch failed', err)
+      }
+    }
+    fetchArticleSlides()
     return () => {
       cancelled = true
     }

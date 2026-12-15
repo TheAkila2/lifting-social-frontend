@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
-import { FaBox, FaNewspaper, FaChartBar, FaCalendar, FaRss, FaShoppingCart, FaStar, FaHeart, FaDollarSign, FaImages, FaGift, FaPhotoVideo, FaUserTie, FaLayerGroup } from 'react-icons/fa'
+import { FaBox, FaNewspaper, FaChartBar, FaCalendar, FaRss, FaShoppingCart, FaStar, FaHeart, FaDollarSign, FaImages, FaGift, FaPhotoVideo, FaUserTie, FaLayerGroup, FaKey, FaUsers } from 'react-icons/fa'
 import api from '@/lib/api'
 
 interface ShopStats {
@@ -286,6 +286,39 @@ export default function AdminDashboard() {
                 <div>
                   <h3 className="text-lg font-semibold text-gray-900">Reviews</h3>
                   <p className="text-gray-600 text-sm">Moderate reviews</p>
+                </div>
+              </div>
+            </div>
+          </Link>
+        </div>
+
+        <h2 className="text-xl font-bold text-gray-900 mb-4">LiftSync</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+          {/* LiftSync Licenses Card */}
+          <Link href="/admin/liftsync/codes">
+            <div className="bg-white rounded-[12px] p-6 hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200 shadow-sm">
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 rounded-[10px] bg-violet-500/10 flex items-center justify-center">
+                  <FaKey className="text-xl text-violet-600" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900">Licenses</h3>
+                  <p className="text-gray-600 text-sm">Activation codes</p>
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          {/* LiftSync App Users Card */}
+          <Link href="/admin/liftsync/users">
+            <div className="bg-white rounded-[12px] p-6 hover:bg-gray-50 transition-colors cursor-pointer border border-gray-200 shadow-sm">
+              <div className="flex items-center space-x-4">
+                <div className="w-14 h-14 rounded-[10px] bg-teal-500/10 flex items-center justify-center">
+                  <FaUsers className="text-xl text-teal-600" />
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-gray-900">App Users</h3>
+                  <p className="text-gray-600 text-sm">LiftSync desktop users</p>
                 </div>
               </div>
             </div>

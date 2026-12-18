@@ -6,8 +6,13 @@ import { useCart, CartItem } from '@/contexts/CartContext'
 import Link from 'next/link'
 import { FaArrowLeft, FaLock } from 'react-icons/fa'
 import { motion } from 'framer-motion'
+import { loadStripe } from '@stripe/stripe-js'
+import { Elements } from '@stripe/react-stripe-js'
+import StripePaymentForm from '@/components/checkout/StripePaymentForm'
 
 export const dynamic = 'force-dynamic'
+
+const stripePromise = loadStripe(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY || '')
 
 function CheckoutContent() {
   const { items: cartItems, totalPrice: cartTotalPrice, totalShipping: cartTotalShipping } = useCart()
@@ -18,6 +23,8 @@ function CheckoutContent() {
   const [buyNowItem, setBuyNowItem] = useState<CartItem | null>(null)
   const [loading, setLoading] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const [clientSecret, setClientSecret] = useState<string | null>(null)
+  const [paymentOrderId, setPaymentOrderId] = useState<string | null>(null)
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -162,8 +169,9 @@ function CheckoutContent() {
         sessionStorage.removeItem('buyNowItem')
       }
 
-      // Create a Payments.lk hosted checkout and send the customer there.
-      const paymentResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payments/create`, {
+      // Create a Stripe PaymentIntent and mount the embedded card form below
+      // instead of redirecting to a hosted checkout page.
+      const paymentResponse = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/payments/create-intent`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -177,8 +185,10 @@ function CheckoutContent() {
         throw new Error(errorData.message || 'Failed to initiate payment')
       }
 
-      const { checkoutUrl } = await paymentResponse.json()
-      window.location.href = checkoutUrl
+      const { clientSecret: secret } = await paymentResponse.json()
+      setClientSecret(secret)
+      setPaymentOrderId(order.id)
+      setLoading(false)
     } catch (error: any) {
       console.error('Checkout error:', error)
       const errorMessage = error.message || 'Failed to complete order. Please try again.'
@@ -199,8 +209,67 @@ function CheckoutContent() {
             <FaArrowLeft className="mr-2 text-xs" /> {isBuyNow ? 'Back to Shop' : 'Back to Cart'}
           </Link>
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-zinc-900">Checkout</h1>
+
+          {/* Step indicator */}
+          <div className="flex items-center gap-2 mt-4 text-xs font-medium">
+            <span className={`flex items-center gap-1.5 ${!clientSecret ? 'text-zinc-900' : 'text-zinc-400'}`}>
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] ${!clientSecret ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-zinc-500'}`}>1</span>
+              Delivery
+            </span>
+            <span className="w-6 h-px bg-zinc-200" />
+            <span className={`flex items-center gap-1.5 ${clientSecret ? 'text-zinc-900' : 'text-zinc-400'}`}>
+              <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[11px] ${clientSecret ? 'bg-zinc-900 text-white' : 'bg-zinc-200 text-zinc-500'}`}>2</span>
+              Payment
+            </span>
+          </div>
         </div>
 
+        {clientSecret && paymentOrderId ? (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+            <div className="lg:col-span-2">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+                <h2 className="font-display text-lg font-bold mb-4 text-zinc-900">Payment Details</h2>
+                <Elements
+                  stripe={stripePromise}
+                  options={{ clientSecret, appearance: { theme: 'stripe', variables: { colorPrimary: '#18181b' } } }}
+                >
+                  <StripePaymentForm orderId={paymentOrderId} total={total} />
+                </Elements>
+              </motion.div>
+            </div>
+            <div className="lg:col-span-1">
+              <div className="bg-zinc-50 rounded-2xl p-6 lg:sticky lg:top-24">
+                <h2 className="font-display text-lg font-bold mb-4 text-zinc-900">Order Summary</h2>
+                <div className="space-y-3 mb-4 pb-4 border-b border-zinc-200">
+                  {items.map((item) => (
+                    <div key={`${item.id}-${item.size}-${item.color || ''}`} className="flex items-center gap-3">
+                      <img src={item.image} alt={item.name} className="w-14 h-14 object-cover rounded-lg bg-white" />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-zinc-900 truncate">{item.name}</p>
+                        <p className="text-xs text-zinc-500">Size: {item.size} · Qty: {item.quantity}</p>
+                      </div>
+                      <p className="text-sm font-semibold text-zinc-900 shrink-0">LKR {(item.price * item.quantity).toLocaleString()}</p>
+                    </div>
+                  ))}
+                </div>
+                <div className="space-y-2.5 text-sm">
+                  <div className="flex justify-between text-zinc-600">
+                    <span>Subtotal</span>
+                    <span>LKR {subtotal.toLocaleString()}</span>
+                  </div>
+                  <div className="flex justify-between text-zinc-600">
+                    <span>Shipping</span>
+                    <span>{shipping === 0 ? 'FREE' : `LKR ${shipping.toLocaleString()}`}</span>
+                  </div>
+                  <div className="flex justify-between text-base font-bold text-zinc-900 pt-2.5 border-t border-zinc-200">
+                    <span>Total</span>
+                    <span>LKR {total.toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : (
         <form onSubmit={handleSubmit}>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
             {/* Checkout Form */}
@@ -379,7 +448,7 @@ function CheckoutContent() {
                   />
                   <div>
                     <span className="text-sm font-medium text-zinc-900">Credit / Debit Card</span>
-                    <p className="text-xs text-zinc-500 mt-0.5">Secure payment processing via Payments.lk</p>
+                    <p className="text-xs text-zinc-500 mt-0.5">Secure payment processing via Stripe</p>
                   </div>
                 </label>
               </motion.div>
@@ -455,7 +524,7 @@ function CheckoutContent() {
                   ) : (
                     <>
                       <FaLock className="text-xs" />
-                      Place Order
+                      Continue to Payment
                     </>
                   )}
                 </button>
@@ -470,6 +539,7 @@ function CheckoutContent() {
             </div>
           </div>
         </form>
+        )}
       </div>
     </div>
   )

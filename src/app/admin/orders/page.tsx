@@ -35,7 +35,7 @@ interface Order {
   shipping_fee: number
   total: number
   order_status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled'
-  payment_status: 'pending' | 'paid' | 'failed'
+  payment_status: 'pending' | 'completed' | 'failed' | 'refunded'
   payment_method: string
   shipping_method: string
   shipping_address: any
@@ -214,10 +214,21 @@ export default function AdminOrdersPage() {
 
   const getPaymentStatusColor = (status: string) => {
     switch (status) {
-      case 'paid': return 'bg-green-100 text-green-800'
+      case 'completed': return 'bg-green-100 text-green-800'
       case 'pending': return 'bg-yellow-100 text-yellow-800'
       case 'failed': return 'bg-red-100 text-red-800'
+      case 'refunded': return 'bg-gray-200 text-gray-700'
       default: return 'bg-gray-100 text-gray-800'
+    }
+  }
+
+  const getPaymentStatusLabel = (status: string) => {
+    switch (status) {
+      case 'completed': return 'Paid'
+      case 'pending': return 'Pending'
+      case 'failed': return 'Failed'
+      case 'refunded': return 'Refunded'
+      default: return status
     }
   }
 
@@ -234,7 +245,7 @@ export default function AdminOrdersPage() {
 
   const calculateTotalRevenue = () => {
     return orders
-      .filter(order => order.payment_status === 'paid')
+      .filter(order => order.payment_status === 'completed')
       .reduce((sum, order) => sum + order.total, 0)
   }
 
@@ -354,9 +365,10 @@ export default function AdminOrdersPage() {
               className="px-4 py-2 border border-gray-300 rounded-[8px] text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Payment</option>
-              <option value="paid">Paid</option>
+              <option value="completed">Paid</option>
               <option value="pending">Pending</option>
               <option value="failed">Failed</option>
+              <option value="refunded">Refunded</option>
             </select>
 
             <div className="flex-1 min-w-[250px]">
@@ -453,7 +465,7 @@ export default function AdminOrdersPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className={`inline-flex px-2.5 py-1 rounded-full text-xs font-medium ${getPaymentStatusColor(order.payment_status)}`}>
-                          {order.payment_status}
+                          {getPaymentStatusLabel(order.payment_status)}
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
@@ -508,7 +520,7 @@ export default function AdminOrdersPage() {
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Payment Status</p>
                   <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getPaymentStatusColor(selectedOrder.payment_status)}`}>
-                    {selectedOrder.payment_status}
+                    {getPaymentStatusLabel(selectedOrder.payment_status)}
                   </span>
                 </div>
               </div>

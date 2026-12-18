@@ -85,12 +85,17 @@ export default function OrdersPage() {
       processing: 'bg-blue-100 text-blue-800 border-blue-300',
       shipped: 'bg-purple-100 text-purple-800 border-purple-300',
       delivered: 'bg-green-100 text-green-800 border-green-300',
-      cancelled: 'bg-blue-100 text-blue-800 border-blue-300',
+      cancelled: 'bg-red-100 text-red-800 border-red-300',
       completed: 'bg-green-100 text-green-800 border-green-300',
-      failed: 'bg-blue-100 text-blue-800 border-blue-300',
+      failed: 'bg-red-100 text-red-800 border-red-300',
       refunded: 'bg-gray-100 text-gray-800 border-gray-300'
     }
     return colors[status] || 'bg-gray-100 text-gray-800 border-gray-300'
+  }
+
+  const getPaymentStatusLabel = (status: string) => {
+    const labels: any = { pending: 'Pending', completed: 'Paid', failed: 'Failed', refunded: 'Refunded' }
+    return labels[status] || status
   }
 
   const filteredOrders = orders.filter(order => {
@@ -223,7 +228,7 @@ export default function OrdersPage() {
                         {order.order_status.toUpperCase()}
                       </span>
                       <span className={`px-3 py-1 text-sm font-semibold rounded-full border ${getStatusColor(order.payment_status)}`}>
-                        Payment: {order.payment_status}
+                        Payment: {getPaymentStatusLabel(order.payment_status)}
                       </span>
                     </div>
                   </div>

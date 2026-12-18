@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.3.4",
+    "@stripe/react-stripe-js": "^8.0.1",
+    "@stripe/stripe-js": "^10.5.1",
     "@supabase/supabase-js": "^2.93.3",
     "@types/dompurify": "^3.0.5",
     "autoprefixer": "^10.4.18",

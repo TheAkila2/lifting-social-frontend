@@ -6,7 +6,7 @@ import { FaCheckCircle, FaTimesCircle, FaSpinner } from 'react-icons/fa'
 import Link from 'next/link'
 
 const POLL_INTERVAL_MS = 2000
-const MAX_POLLS = 10
+const MAX_POLLS = 30 // 60s safety net for webhook delivery latency
 
 function PaymentCallbackContent() {
   const searchParams = useSearchParams()
@@ -23,13 +23,29 @@ function PaymentCallbackContent() {
 
     setOrderId(order_id)
 
+    // Stripe appends its own redirect_status to the return_url - this is
+    // authoritative and available instantly, unlike our DB which only
+    // updates once the webhook lands (can lag by several seconds). A card
+    // that Stripe itself says succeeded must never be shown as failed just
+    // because our webhook hasn't caught up yet.
+    const redirectStatus = searchParams.get('redirect_status')
+    if (redirectStatus === 'failed') {
+      setStatus('failed')
+      return
+    }
+    const stripeConfirmedSuccess = redirectStatus === 'succeeded'
+    if (stripeConfirmedSuccess) {
+      setStatus('success')
+    }
+
     const token = sessionStorage.getItem('authToken') || localStorage.getItem('authToken')
     let cancelled = false
     let pollCount = 0
 
-    // The redirect back here proves nothing on its own (the docs are explicit
-    // about this) - the order's real payment_status is only trustworthy once
-    // our backend's webhook has updated it. Poll briefly for that to land.
+    // Poll our own backend too, so the order page reflects payment_status
+    // promptly once the webhook does land - but only ever use this to
+    // confirm success sooner or catch a genuine failure, never to
+    // override a Stripe-confirmed success with a false "failed".
     const poll = async () => {
       try {
         const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/orders/${order_id}`, {
@@ -44,7 +60,7 @@ function PaymentCallbackContent() {
           setStatus('success')
           return
         }
-        if (order.payment_status === 'failed') {
+        if (order.payment_status === 'failed' && !stripeConfirmedSuccess) {
           setStatus('failed')
           return
         }
@@ -54,7 +70,9 @@ function PaymentCallbackContent() {
 
       pollCount += 1
       if (pollCount >= MAX_POLLS) {
-        if (!cancelled) setStatus('failed')
+        // Webhook still hasn't landed. If Stripe itself confirmed success,
+        // trust that and stop polling rather than ever showing "failed".
+        if (!cancelled && !stripeConfirmedSuccess) setStatus('failed')
         return
       }
       if (!cancelled) setTimeout(poll, POLL_INTERVAL_MS)

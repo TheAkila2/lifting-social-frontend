@@ -22,9 +22,10 @@ export default function StripePaymentForm({ orderId, total }: StripePaymentFormP
     setSubmitting(true)
     setError(null)
 
-    // 3D Secure / bank-auth challenges redirect off-site even with Elements -
-    // return_url is where they land back. Non-challenged cards resolve
-    // without ever leaving the page.
+    // With the default redirect: 'always', Stripe navigates to return_url
+    // for every outcome (not just 3D Secure challenges) and appends its own
+    // redirect_status=succeeded|failed - payment-callback trusts that over
+    // our webhook for the immediate UI result, since the webhook can lag.
     const { error: confirmError } = await stripe.confirmPayment({
       elements,
       confirmParams: {
@@ -36,8 +37,7 @@ export default function StripePaymentForm({ orderId, total }: StripePaymentFormP
       setError(confirmError.message || 'Payment failed. Please check your card details and try again.')
       setSubmitting(false)
     }
-    // On success with no redirect needed, Stripe triggers a navigation to
-    // return_url itself - nothing else to do here.
+    // On success, Stripe navigates to return_url itself - nothing else to do here.
   }
 
   return (

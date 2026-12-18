@@ -39,11 +39,12 @@ export default function LiftSyncSection() {
                 A LiftingSocial product
               </span>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-zinc-900 mt-1.5 mb-3">
-                Meet LiftSync
+                Run a real competition, start to finish
               </h2>
               <p className="text-sm sm:text-base text-zinc-500 max-w-xl mx-auto md:mx-0 mb-6">
-                Olympic weightlifting competition management software - run weigh-ins, live judging, and venue
-                broadcast screens from one desktop app, fully offline.
+                LiftSync is Olympic weightlifting competition management software, built for competition organizers,
+                technical officials, and federations - weigh-ins, live judging, and venue broadcast screens from one
+                desktop app, fully offline.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-7 sm:mb-8 max-w-xl mx-auto md:mx-0">

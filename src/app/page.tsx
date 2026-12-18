@@ -2,6 +2,7 @@ import Hero from '@/components/home/Hero'
 import MissionSection from '@/components/home/MissionSection'
 import LiveNowSection from '@/components/home/LiveNowSection'
 import FeaturedProducts from '@/components/home/FeaturedProducts'
+import LiftSyncSection from '@/components/home/LiftSyncSection'
 import ReadArticlesSection from '@/components/home/ReadArticlesSection'
 import NationalsFeatureSection from '@/components/home/NationalsFeatureSection'
 
@@ -12,6 +13,7 @@ export default function HomePage() {
       <MissionSection />
       <LiveNowSection />
       <FeaturedProducts />
+      <LiftSyncSection />
       <ReadArticlesSection />
       <NationalsFeatureSection />
     </div>

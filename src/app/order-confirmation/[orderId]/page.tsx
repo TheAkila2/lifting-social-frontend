@@ -273,7 +273,7 @@ export default function OrderConfirmationPage() {
 
                 <div className="space-y-2 sm:space-y-3">
                   <Link
-                    href="/profile/orders"
+                    href="/dashboard/orders"
                     className="block w-full py-2.5 sm:py-3 bg-black text-white text-center rounded-lg text-sm sm:text-base font-semibold hover:bg-gray-900 transition-colors"
                   >
                     View My Orders

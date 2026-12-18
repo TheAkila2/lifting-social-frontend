@@ -21,6 +21,7 @@ const mainNavLinks = [
 ]
 
 const secondaryNavLinks = [
+  { name: 'LiftSync', href: 'https://liftsync.theliftingsocial.com', external: true },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ]
@@ -474,6 +475,8 @@ export default function Navbar() {
                         key={link.name}
                         href={link.href}
                         onClick={() => setIsMobileMenuOpen(false)}
+                        target={link.external ? '_blank' : undefined}
+                        rel={link.external ? 'noreferrer' : undefined}
                         className="flex items-center px-4 py-3 text-base text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 rounded-[10px] transition-all duration-200"
                       >
                         {link.name}

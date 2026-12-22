@@ -13,7 +13,15 @@ interface ActivationCode {
   status: 'active' | 'revoked'
   note: string | null
   created_at: string
+  source: 'admin' | 'self_serve'
   liftsync_app_users: { email: string; name: string | null } | null
+}
+
+function SourceBadge({ source }: { source: ActivationCode['source'] }) {
+  if (source === 'self_serve') {
+    return <span className="badge bg-blue-100 text-blue-700">Self-serve</span>
+  }
+  return <span className="badge badge-default">Admin</span>
 }
 
 function StatusBadge({ code }: { code: ActivationCode }) {
@@ -209,6 +217,7 @@ function CodesContent() {
               <thead>
                 <tr className="border-b border-zinc-100 text-left">
                   <th className="py-3 px-4 text-sm font-semibold text-gray-600">Code</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Source</th>
                   <th className="py-3 px-4 text-sm font-semibold text-gray-600">Note</th>
                   <th className="py-3 px-4 text-sm font-semibold text-gray-600">Status</th>
                   <th className="py-3 px-4 text-sm font-semibold text-gray-600">Expires</th>
@@ -220,6 +229,9 @@ function CodesContent() {
                 {codes.map((code) => (
                   <tr key={code.id} className="border-b border-zinc-50 last:border-0">
                     <td className="py-3 px-4 font-mono text-sm">{code.code}</td>
+                    <td className="py-3 px-4">
+                      <SourceBadge source={code.source} />
+                    </td>
                     <td className="py-3 px-4 text-sm text-gray-600">{code.note || '—'}</td>
                     <td className="py-3 px-4">
                       <StatusBadge code={code} />

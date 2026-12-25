@@ -119,7 +119,7 @@ export default function FeaturedProducts() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="flex-shrink-0 w-[280px] sm:w-[320px] snap-start"
             >
-              <div className="group bg-white rounded-[12px] overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1 h-full">
+              <div className="group bg-white rounded-[12px] overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card transition-shadow duration-300 h-full">
                 {/* Product Image */}
                 <Link href={`/shop/product/${product._id || product.id}`}>
                   <div className="relative aspect-square bg-zinc-100 overflow-hidden">
@@ -187,7 +187,7 @@ export default function FeaturedProducts() {
                       {product.category}
                     </span>
                   </div>
-                  <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
+                  <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 transition-colors">
                     {product.name}
                   </h3>
                   <div className="flex items-center gap-2">

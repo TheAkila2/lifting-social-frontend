@@ -38,7 +38,7 @@ function ProductCard({ product }: { product: any }) {
       className="group h-full"
     >
       <Link href={`/shop/product/${product._id || product.id}`} className="block h-full">
-        <div className="bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-xl hover:border-zinc-300 transition-all duration-350 hover:-translate-y-1.5 h-full flex flex-col">
+        <div className="bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-card transition-shadow duration-300 h-full flex flex-col">
           {/* Product Image */}
           <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
             {product.image ? (
@@ -66,7 +66,7 @@ function ProductCard({ product }: { product: any }) {
             <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
               {product.category}
             </span>
-            <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mt-1.5 mb-2 line-clamp-2 leading-snug group-hover:text-brand-accent transition-colors flex-grow">
+            <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mt-1.5 mb-2 line-clamp-2 leading-snug transition-colors flex-grow">
               {product.name}
             </h3>
             <div className="flex items-center justify-between">
@@ -80,7 +80,7 @@ function ProductCard({ product }: { product: any }) {
                   </span>
                 )}
               </div>
-              <ArrowRight className="w-4 h-4 text-zinc-300 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all" />
+              <ArrowRight className="w-4 h-4 text-zinc-300 transition-colors" />
             </div>
           </div>
         </div>

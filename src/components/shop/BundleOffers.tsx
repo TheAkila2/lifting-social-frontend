@@ -81,7 +81,7 @@ export default function BundleOffers() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
-              <div className="group bg-white rounded-lg sm:rounded-[12px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-350 hover:-translate-y-1 h-full">
+              <div className="group bg-white rounded-lg sm:rounded-[12px] overflow-hidden shadow-soft hover:shadow-card transition-shadow duration-300 h-full">
                 {/* Product Image */}
                 <Link href={`/shop/product/${product._id || product.id}`}>
                   <div className="relative aspect-square bg-zinc-100 overflow-hidden">
@@ -138,7 +138,7 @@ export default function BundleOffers() {
                       {product.category}
                     </span>
                   </div>
-                  <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 mt-0.5 sm:mt-1 mb-1 sm:mb-1.5 line-clamp-2 group-hover:text-zinc-700 transition-colors">
+                  <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 mt-0.5 sm:mt-1 mb-1 sm:mb-1.5 line-clamp-2 transition-colors">
                     {product.name}
                   </h3>
                   <div className="flex items-center gap-1 sm:gap-1.5">

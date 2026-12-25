@@ -118,7 +118,7 @@ export default function NewArrivals() {
               transition={{ duration: 0.4, delay: index * 0.1 }}
               className="flex-shrink-0 w-[280px] sm:w-[320px] snap-start"
             >
-              <div className="group bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-xl hover:border-zinc-300 transition-all duration-350 hover:-translate-y-1.5 h-full">
+              <div className="group bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-card transition-shadow duration-300 h-full">
                 <Link href={`/shop/product/${product._id || product.id}`}>
                   <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
                     {product.image ? (
@@ -178,7 +178,7 @@ export default function NewArrivals() {
                       {product.category}
                     </span>
                   </div>
-                  <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 group-hover:text-brand-accent transition-colors">
+                  <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 transition-colors">
                     {product.name}
                   </h3>
                   <div className="flex items-baseline gap-2">

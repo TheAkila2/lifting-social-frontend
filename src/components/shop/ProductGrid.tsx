@@ -278,7 +278,7 @@ export default function ProductGrid({ filters }: ProductGridProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
             >
-              <div className="group bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-xl hover:border-zinc-300 transition-all duration-350 hover:-translate-y-1.5">
+              <div className="group bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-card transition-shadow duration-300">
                 {/* Product Image */}
                 <Link href={`/shop/product/${product._id || product.id}`}>
                   <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
@@ -341,7 +341,7 @@ export default function ProductGrid({ filters }: ProductGridProps) {
                       {product.category}
                     </span>
                   </div>
-                  <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mb-1.5 line-clamp-2 leading-snug group-hover:text-brand-accent transition-colors">
+                  <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mb-1.5 line-clamp-2 leading-snug transition-colors">
                     {product.name}
                   </h3>
                   <div className="flex items-baseline gap-2">

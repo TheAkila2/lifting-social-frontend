@@ -183,7 +183,7 @@ export default function RecentlyViewed() {
                 transition={{ duration: 0.4, delay: index * 0.1 }}
                 className="flex-shrink-0 w-[220px] sm:w-[240px] md:w-[260px] snap-start"
               >
-                <div className="group bg-white rounded-[12px] overflow-hidden border border-zinc-200 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1 h-full">
+                <div className="group bg-white rounded-[12px] overflow-hidden border border-zinc-200 shadow-soft hover:shadow-card transition-shadow duration-300 h-full">
                   {/* Product Image */}
                   <Link href={`/shop/product/${product.id}`}>
                     <div className="relative aspect-square bg-zinc-100 overflow-hidden">
@@ -249,7 +249,7 @@ export default function RecentlyViewed() {
                         </span>
                       )}
                     </div>
-                    <h3 className="font-display font-semibold text-xs text-zinc-900 mt-0.5 mb-1 line-clamp-2 group-hover:text-brand-accent transition-colors">
+                    <h3 className="font-display font-semibold text-xs text-zinc-900 mt-0.5 mb-1 line-clamp-2 transition-colors">
                       {product.name}
                     </h3>
                     <div className="flex items-center gap-1">

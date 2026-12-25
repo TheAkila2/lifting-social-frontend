@@ -130,7 +130,7 @@ export default function AdminCoachesPage() {
           </div>
           <Link
             href="/admin/coaches/new"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold"
           >
             <Plus className="w-4 h-4" />
             New coach
@@ -158,7 +158,7 @@ export default function AdminCoachesPage() {
             <p className="mt-1 text-sm text-zinc-500">Add your first coach to get started.</p>
             <Link
               href="/admin/coaches/new"
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold"
             >
               <Plus className="w-4 h-4" />
               Add coach

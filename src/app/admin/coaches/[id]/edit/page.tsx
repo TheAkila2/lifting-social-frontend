@@ -93,7 +93,7 @@ export default function EditCoachPage() {
             </p>
             <Link
               href="/admin/coaches"
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold"
             >
               Back to all coaches
             </Link>

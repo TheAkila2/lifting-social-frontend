@@ -44,7 +44,7 @@ export default function LiftSyncCodesPage() {
 
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="min-h-screen bg-zinc-50 pt-2 pb-12">
         <div className="px-4 sm:px-6 lg:px-8">
           <div className="text-zinc-600">Loading...</div>
         </div>
@@ -121,7 +121,7 @@ function CodesContent() {
   const revokedCount = codes.filter((c) => c.status === 'revoked').length
 
   return (
-    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+    <div className="min-h-screen bg-zinc-50 pt-2 pb-12">
       <div className="px-4 sm:px-6 lg:px-8">
         <AdminPageHeader
           title="LiftSync Licenses"

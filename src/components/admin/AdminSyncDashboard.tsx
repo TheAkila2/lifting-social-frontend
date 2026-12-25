@@ -143,10 +143,10 @@ export default function AdminSyncDashboard() {
       'pending': 'bg-yellow-100 text-yellow-800',
       'sync_failed': 'bg-red-100 text-red-800',
       'partial_sync': 'bg-orange-100 text-orange-800',
-      'manual': 'bg-gray-100 text-gray-800'
+      'manual': 'bg-zinc-100 text-zinc-800'
     };
     
-    return badges[status as keyof typeof badges] || 'bg-gray-100 text-gray-800';
+    return badges[status as keyof typeof badges] || 'bg-zinc-100 text-zinc-800';
   };
 
   const getCompetitionStatusBadge = (status: string) => {
@@ -155,11 +155,11 @@ export default function AdminSyncDashboard() {
       'registration_open': 'bg-green-100 text-green-800',
       'entries_closed': 'bg-yellow-100 text-yellow-800',
       'in_progress': 'bg-purple-100 text-purple-800',
-      'completed': 'bg-gray-100 text-gray-800',
+      'completed': 'bg-zinc-100 text-zinc-800',
       'cancelled': 'bg-red-100 text-red-800'
     };
     
-    return badges[status as keyof typeof badges] || 'bg-gray-100 text-gray-800';
+    return badges[status as keyof typeof badges] || 'bg-zinc-100 text-zinc-800';
   };
 
   if (loading) {
@@ -178,7 +178,7 @@ export default function AdminSyncDashboard() {
           <button
             onClick={handleSyncRegistrations}
             disabled={syncing}
-            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+            className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-zinc-400 disabled:cursor-not-allowed"
           >
             {syncing ? 'Syncing...' : 'Sync Registrations to WL-System'}
           </button>
@@ -187,14 +187,14 @@ export default function AdminSyncDashboard() {
 
       {/* Event Selector */}
       <div className="bg-white p-6 rounded-xl shadow-sm">
-        <label htmlFor="event-selector" className="block text-sm font-medium text-gray-700 mb-2">
+        <label htmlFor="event-selector" className="block text-sm font-medium text-zinc-700 mb-2">
           Select Event
         </label>
         <select
           id="event-selector"
           value={selectedEvent || ''}
           onChange={(e) => setSelectedEvent(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
         >
           {events.map((event) => (
             <option key={event.id} value={event.id}>
@@ -208,35 +208,35 @@ export default function AdminSyncDashboard() {
       {syncStatus && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div className="bg-white p-6 rounded-xl shadow-sm">
-            <div className="text-sm text-gray-600 mb-1">Integration Status</div>
+            <div className="text-sm text-zinc-600 mb-1">Integration Status</div>
             <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${
-              syncStatus.is_linked ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
+              syncStatus.is_linked ? 'bg-green-100 text-green-800' : 'bg-zinc-100 text-zinc-800'
             }`}>
               {syncStatus.is_linked ? 'Linked' : 'Not Linked'}
             </div>
             {syncStatus.event.wl_system_competition_id && (
-              <div className="text-xs text-gray-500 mt-2">
+              <div className="text-xs text-zinc-500 mt-2">
                 ID: {syncStatus.event.wl_system_competition_id}
               </div>
             )}
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
-            <div className="text-sm text-gray-600 mb-1">Sync Status</div>
+            <div className="text-sm text-zinc-600 mb-1">Sync Status</div>
             <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${
               getSyncStatusBadge(syncStatus.event.sync_status)
             }`}>
               {syncStatus.event.sync_status.replace('_', ' ').toUpperCase()}
             </div>
             {syncStatus.event.last_sync_at && (
-              <div className="text-xs text-gray-500 mt-2">
+              <div className="text-xs text-zinc-500 mt-2">
                 Last: {new Date(syncStatus.event.last_sync_at).toLocaleString()}
               </div>
             )}
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
-            <div className="text-sm text-gray-600 mb-1">Competition Status</div>
+            <div className="text-sm text-zinc-600 mb-1">Competition Status</div>
             <div className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${
               getCompetitionStatusBadge(syncStatus.event.competition_status)
             }`}>
@@ -245,11 +245,11 @@ export default function AdminSyncDashboard() {
           </div>
 
           <div className="bg-white p-6 rounded-xl shadow-sm">
-            <div className="text-sm text-gray-600 mb-1">Synced Athletes</div>
+            <div className="text-sm text-zinc-600 mb-1">Synced Athletes</div>
             <div className="text-3xl font-bold text-blue-600">
               {syncStatus.synced_registrations}
             </div>
-            <div className="text-xs text-gray-500 mt-1">
+            <div className="text-xs text-zinc-500 mt-1">
               athletes synced to WL-System
             </div>
           </div>
@@ -259,43 +259,43 @@ export default function AdminSyncDashboard() {
       {/* Sync Logs */}
       {syncStatus && syncStatus.sync_logs.length > 0 && (
         <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200">
+          <div className="px-6 py-4 border-b border-zinc-200">
             <h3 className="text-lg font-semibold">Recent Sync Operations</h3>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50">
+              <thead className="bg-zinc-50">
                 <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Time
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Type
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Direction
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Duration
                   </th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  <th className="px-6 py-3 text-left text-xs font-medium text-zinc-500 uppercase tracking-wider">
                     Details
                   </th>
                 </tr>
               </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
+              <tbody className="bg-white divide-y divide-zinc-200">
                 {syncStatus.sync_logs.map((log) => (
-                  <tr key={log.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                  <tr key={log.id} className="hover:bg-zinc-50">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-500">
                       {new Date(log.created_at).toLocaleString()}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-zinc-900">
                       {log.sync_type.replace('_', ' ')}
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-500">
                       {log.direction === 'wl_to_website' ? '⬅️ From WL-System' : '➡️ To WL-System'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
@@ -307,10 +307,10 @@ export default function AdminSyncDashboard() {
                         {log.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm text-zinc-500">
                       {log.sync_duration}ms
                     </td>
-                    <td className="px-6 py-4 text-sm text-gray-500">
+                    <td className="px-6 py-4 text-sm text-zinc-500">
                       {log.error_message ? (
                         <span className="text-red-600">{log.error_message}</span>
                       ) : (

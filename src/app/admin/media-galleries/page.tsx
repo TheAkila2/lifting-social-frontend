@@ -222,7 +222,7 @@ export default function AdminMediaGalleriesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 pt-6 pb-16">
+    <div className="min-h-screen bg-zinc-50 pt-2 pb-16">
       <div className="px-4 sm:px-6 lg:px-8">
         <header className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

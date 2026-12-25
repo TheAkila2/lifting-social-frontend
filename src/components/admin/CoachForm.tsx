@@ -167,22 +167,22 @@ export default function CoachForm({
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-zinc-50 pt-2 pb-12">
       <div className="container mx-auto px-4 max-w-3xl">
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <Link
             href="/admin/coaches"
             aria-label="Back to coaches"
-            className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+            className="w-9 h-9 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
           >
             <ArrowLeft className="w-4 h-4" />
           </Link>
           <div>
-            <h1 className="text-2xl font-bold text-gray-900">
+            <h1 className="text-2xl font-bold text-zinc-900">
               {mode === 'edit' ? 'Edit coach' : 'New coach'}
             </h1>
-            <p className="text-sm text-gray-500 mt-0.5">
+            <p className="text-sm text-zinc-500 mt-0.5">
               {mode === 'edit'
                 ? 'Update the coach profile and save changes.'
                 : 'Add a new coach to the public /coaching directory.'}
@@ -204,11 +204,11 @@ export default function CoachForm({
           </div>
         )}
 
-        <div className="bg-white border border-gray-200 rounded-xl divide-y divide-gray-100">
+        <div className="bg-white border border-zinc-200 rounded-xl divide-y divide-zinc-100">
           {/* Image */}
           <Section label="Profile image">
             <div className="flex items-start gap-4">
-              <div className="relative w-24 h-24 rounded-lg overflow-hidden bg-gray-100 border border-gray-200 flex-shrink-0">
+              <div className="relative w-24 h-24 rounded-lg overflow-hidden bg-zinc-100 border border-zinc-200 flex-shrink-0">
                 {form.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -217,7 +217,7 @@ export default function CoachForm({
                     className="w-full h-full object-cover"
                   />
                 ) : (
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                  <div className="absolute inset-0 flex items-center justify-center text-zinc-400">
                     <User2 className="w-8 h-8" />
                   </div>
                 )}
@@ -244,7 +244,7 @@ export default function CoachForm({
                 className={`flex-1 border-2 border-dashed rounded-lg p-4 text-center transition ${
                   dragActive
                     ? 'border-blue-500 bg-blue-50'
-                    : 'border-gray-300 hover:border-blue-400'
+                    : 'border-zinc-300 hover:border-blue-400'
                 }`}
               >
                 <input
@@ -261,7 +261,7 @@ export default function CoachForm({
                 />
                 <label
                   htmlFor="coach-image-upload"
-                  className="block cursor-pointer text-sm text-gray-600"
+                  className="block cursor-pointer text-sm text-zinc-600"
                 >
                   {uploading ? (
                     <span className="inline-flex items-center gap-2 text-blue-700 font-medium">
@@ -270,7 +270,7 @@ export default function CoachForm({
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-2 font-medium">
-                      <Upload className="w-4 h-4 text-gray-400" />
+                      <Upload className="w-4 h-4 text-zinc-400" />
                       Drop image or click to upload
                     </span>
                   )}
@@ -391,7 +391,7 @@ export default function CoachForm({
                 onChange={(e) => setField('featured', e.target.checked)}
                 className="w-4 h-4 accent-blue-600"
               />
-              <span className="text-sm text-gray-700">
+              <span className="text-sm text-zinc-700">
                 Featured: appears in the highlighted Head Coaches section
               </span>
             </label>
@@ -402,7 +402,7 @@ export default function CoachForm({
         <div className="mt-6 flex items-center justify-end gap-2">
           <Link
             href="/admin/coaches"
-            className="px-4 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 font-medium text-gray-700"
+            className="px-4 py-2 text-sm border border-zinc-300 rounded-lg hover:bg-zinc-50 font-medium text-zinc-700"
           >
             Cancel
           </Link>
@@ -433,7 +433,7 @@ export default function CoachForm({
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="px-5 sm:px-6 py-5">
-      <p className="text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-3">
+      <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-3">
         {label}
       </p>
       {children}
@@ -456,13 +456,13 @@ function TextField({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-gray-700 mb-1">{label}</span>
+      <span className="block text-xs font-medium text-zinc-700 mb-1">{label}</span>
       <input
         type={type}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+        className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
       />
     </label>
   )
@@ -485,15 +485,15 @@ function TextAreaField({
 }) {
   return (
     <label className="block">
-      <span className="block text-xs font-medium text-gray-700 mb-1">{label}</span>
+      <span className="block text-xs font-medium text-zinc-700 mb-1">{label}</span>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         rows={rows}
         placeholder={placeholder}
-        className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
+        className="w-full px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-y"
       />
-      {hint && <span className="block mt-1 text-[11px] text-gray-400">{hint}</span>}
+      {hint && <span className="block mt-1 text-[11px] text-zinc-400">{hint}</span>}
     </label>
   )
 }
@@ -539,7 +539,7 @@ function ChipInput({
             </button>
           </span>
         ))}
-        {chips.length === 0 && <span className="text-xs text-gray-400">No items yet</span>}
+        {chips.length === 0 && <span className="text-xs text-zinc-400">No items yet</span>}
       </div>
       <div className="flex gap-2">
         <input
@@ -553,13 +553,13 @@ function ChipInput({
             }
           }}
           placeholder={placeholder}
-          className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 px-3 py-2 text-sm border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
         <button
           type="button"
           onClick={commit}
           disabled={!draft.trim()}
-          className="inline-flex items-center gap-1 px-3 py-2 text-xs bg-gray-100 hover:bg-gray-200 disabled:bg-gray-50 disabled:text-gray-400 text-gray-800 rounded-lg font-medium"
+          className="inline-flex items-center gap-1 px-3 py-2 text-xs bg-zinc-100 hover:bg-zinc-200 disabled:bg-zinc-50 disabled:text-zinc-400 text-zinc-800 rounded-lg font-medium"
         >
           <Plus className="w-3.5 h-3.5" />
           Add

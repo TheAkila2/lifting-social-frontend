@@ -198,7 +198,7 @@ export default function AdminReviewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 py-8">
+    <div className="min-h-screen bg-zinc-50 pt-2 pb-8">
       <div className="px-4 sm:px-6 lg:px-8">
         <AdminPageHeader title="Reviews Management" subtitle="Moderate and manage product reviews" />
 

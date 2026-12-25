@@ -228,20 +228,20 @@ export default function AdminEventsPage() {
 
   if (!user || user.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <p className="text-gray-600">Loading...</p>
+      <div className="min-h-screen bg-zinc-50 flex items-center justify-center">
+        <p className="text-zinc-600">Loading...</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
                       <div>
-              <h1 className="text-4xl font-display font-bold text-gray-900">Manage Events</h1>
-              <p className="text-gray-600">Create and manage meets, competitions, and announcements</p>
+              <h1 className="text-4xl font-display font-bold text-zinc-900">Manage Events</h1>
+              <p className="text-zinc-600">Create and manage meets, competitions, and announcements</p>
             </div>
           <button
             onClick={() => {
@@ -483,7 +483,7 @@ export default function AdminEventsPage() {
                 {/* Image Preview */}
                 {formData.coverImage && (
                   <div className="relative group">
-                    <div className="aspect-video rounded-lg overflow-hidden bg-gray-100 border border-gray-200">
+                    <div className="aspect-video rounded-lg overflow-hidden bg-zinc-100 border border-zinc-200">
                       <img
                         src={formData.coverImage}
                         alt="Cover preview"
@@ -502,7 +502,7 @@ export default function AdminEventsPage() {
 
                 {/* Or use URL */}
                 <div>
-                  <label className="block text-sm text-gray-600 mb-2">Or paste image URL</label>
+                  <label className="block text-sm text-zinc-600 mb-2">Or paste image URL</label>
                   <input
                     type="text"
                     name="coverImage"
@@ -605,11 +605,11 @@ export default function AdminEventsPage() {
           
           {loading ? (
             <div className="text-center py-12">
-              <p className="text-gray-600">Loading events...</p>
+              <p className="text-zinc-600">Loading events...</p>
             </div>
           ) : events.length === 0 ? (
             <div className="card text-center py-12">
-              <p className="text-gray-600 mb-4">No events found</p>
+              <p className="text-zinc-600 mb-4">No events found</p>
               <button
                 onClick={() => {
                   setShowForm(true)
@@ -641,7 +641,7 @@ export default function AdminEventsPage() {
                         <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold">
                           {event.eventType}
                         </span>
-                        <span className="text-sm text-gray-600">by {event.organizer}</span>
+                        <span className="text-sm text-zinc-600">by {event.organizer}</span>
                       </div>
                     </div>
                     <div className="flex gap-2">
@@ -662,7 +662,7 @@ export default function AdminEventsPage() {
                     </div>
                   </div>
 
-                  <p className="text-gray-700 mb-4">{event.description}</p>
+                  <p className="text-zinc-700 mb-4">{event.description}</p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                     <div className="flex items-center gap-2">
@@ -688,7 +688,7 @@ export default function AdminEventsPage() {
 
                   {event.registrationDeadline && (
                     <div className="mt-3 text-sm">
-                      <span className="text-gray-600">Registration Deadline: </span>
+                      <span className="text-zinc-600">Registration Deadline: </span>
                       <span className="font-semibold">
                         {new Date(event.registrationDeadline).toLocaleDateString()}
                       </span>

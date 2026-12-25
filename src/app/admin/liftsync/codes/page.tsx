@@ -42,9 +42,9 @@ export default function LiftSyncCodesPage() {
 
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-        <div className="container mx-auto px-4 max-w-7xl">
-          <div className="text-gray-600">Loading...</div>
+      <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+        <div className="px-4 sm:px-6 lg:px-8">
+          <div className="text-zinc-600">Loading...</div>
         </div>
       </div>
     )
@@ -119,11 +119,11 @@ function CodesContent() {
   const revokedCount = codes.filter((c) => c.status === 'revoked').length
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">        <div className="flex items-center justify-between mb-8">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">        <div className="flex items-center justify-between mb-8">
           <div>
-            <h1 className="text-4xl font-bold text-gray-900 mb-2">LiftSync Licenses</h1>
-            <p className="text-gray-600">Generate and manage desktop app activation codes</p>
+            <h1 className="text-4xl font-bold text-zinc-900 mb-2">LiftSync Licenses</h1>
+            <p className="text-zinc-600">Generate and manage desktop app activation codes</p>
           </div>
           <button onClick={() => setShowForm((v) => !v)} className="btn-primary flex items-center gap-2">
             <FaPlus /> Generate Codes
@@ -132,26 +132,26 @@ function CodesContent() {
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
           <div className="card">
-            <div className="text-sm text-gray-500 mb-1">Total codes</div>
-            <div className="text-3xl font-bold text-gray-900">{codes.length}</div>
+            <div className="text-sm text-zinc-500 mb-1">Total codes</div>
+            <div className="text-3xl font-bold text-zinc-900">{codes.length}</div>
           </div>
           <div className="card">
-            <div className="text-sm text-gray-500 mb-1">Active</div>
+            <div className="text-sm text-zinc-500 mb-1">Active</div>
             <div className="text-3xl font-bold text-green-600">{activeCount}</div>
           </div>
           <div className="card">
-            <div className="text-sm text-gray-500 mb-1">Expiring in 7 days</div>
+            <div className="text-sm text-zinc-500 mb-1">Expiring in 7 days</div>
             <div className="text-3xl font-bold text-amber-600">{expiringSoonCount}</div>
           </div>
           <div className="card">
-            <div className="text-sm text-gray-500 mb-1">Revoked</div>
+            <div className="text-sm text-zinc-500 mb-1">Revoked</div>
             <div className="text-3xl font-bold text-red-600">{revokedCount}</div>
           </div>
         </div>
 
         {showForm && (
           <div className="card mb-8 max-w-xl">
-            <h2 className="text-lg font-semibold text-gray-900 mb-4">Generate activation codes</h2>
+            <h2 className="text-lg font-semibold text-zinc-900 mb-4">Generate activation codes</h2>
             <form onSubmit={handleGenerate} className="space-y-4">
               <div>
                 <label className="block text-sm font-semibold mb-2">Expires on *</label>
@@ -192,7 +192,7 @@ function CodesContent() {
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="px-5 py-3 text-sm font-medium text-gray-600 hover:text-gray-900"
+                  className="px-5 py-3 text-sm font-medium text-zinc-600 hover:text-zinc-900"
                 >
                   Cancel
                 </button>
@@ -203,20 +203,20 @@ function CodesContent() {
 
         <div className="card">
           {loading ? (
-            <div className="text-gray-600 py-8 text-center">Loading...</div>
+            <div className="text-zinc-600 py-8 text-center">Loading...</div>
           ) : codes.length === 0 ? (
-            <div className="text-gray-600 py-8 text-center">No activation codes yet.</div>
+            <div className="text-zinc-600 py-8 text-center">No activation codes yet.</div>
           ) : (
             <table className="w-full">
               <thead>
                 <tr className="border-b border-zinc-100 text-left">
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Code</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Source</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Note</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Status</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Expires</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Assigned to</th>
-                  <th className="py-3 px-4 text-sm font-semibold text-gray-600">Actions</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Code</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Source</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Note</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Status</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Expires</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Assigned to</th>
+                  <th className="py-3 px-4 text-sm font-semibold text-zinc-600">Actions</th>
                 </tr>
               </thead>
               <tbody>
@@ -226,14 +226,14 @@ function CodesContent() {
                     <td className="py-3 px-4">
                       <SourceBadge source={code.source} />
                     </td>
-                    <td className="py-3 px-4 text-sm text-gray-600">{code.note || '—'}</td>
+                    <td className="py-3 px-4 text-sm text-zinc-600">{code.note || '—'}</td>
                     <td className="py-3 px-4">
                       <StatusBadge code={code} />
                     </td>
-                    <td className="py-3 px-4 text-sm text-gray-600">
+                    <td className="py-3 px-4 text-sm text-zinc-600">
                       {new Date(code.expires_at).toLocaleDateString()}
                     </td>
-                    <td className="py-3 px-4 text-sm text-gray-600">
+                    <td className="py-3 px-4 text-sm text-zinc-600">
                       {code.liftsync_app_users?.email || '—'}
                     </td>
                     <td className="py-3 px-4">
@@ -241,7 +241,7 @@ function CodesContent() {
                         <button
                           onClick={() => handleCopy(code.code)}
                           title="Copy code"
-                          className="text-gray-400 hover:text-gray-700"
+                          className="text-zinc-400 hover:text-zinc-700"
                         >
                           <FaCopy />
                         </button>
@@ -249,7 +249,7 @@ function CodesContent() {
                           <button
                             onClick={() => handleRevoke(code.id)}
                             title="Revoke"
-                            className="text-gray-400 hover:text-red-600"
+                            className="text-zinc-400 hover:text-red-600"
                           >
                             <FaBan />
                           </button>

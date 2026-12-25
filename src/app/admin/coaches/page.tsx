@@ -103,27 +103,27 @@ export default function AdminCoachesPage() {
   if (!authChecked) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Checking access…</p>
+        <p className="text-zinc-500">Checking access…</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-4xl">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 mb-6">
           <div className="flex items-center gap-3">
             <Link
               href="/admin"
               aria-label="Back to admin"
-              className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+              className="w-9 h-9 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">Coaches</h1>
-              <p className="text-sm text-gray-500 mt-0.5">
+              <h1 className="text-2xl font-bold text-zinc-900">Coaches</h1>
+              <p className="text-sm text-zinc-500 mt-0.5">
                 Manage the public coaching team displayed on /coaching.
               </p>
             </div>
@@ -150,12 +150,12 @@ export default function AdminCoachesPage() {
             <Loader2 className="w-6 h-6 animate-spin mx-auto text-blue-600" />
           </div>
         ) : orderedCoaches.length === 0 ? (
-          <div className="bg-white rounded-xl border border-gray-200 py-14 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
-              <User2 className="w-6 h-6 text-gray-400" />
+          <div className="bg-white rounded-xl border border-zinc-200 py-14 text-center">
+            <div className="mx-auto w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center mb-3">
+              <User2 className="w-6 h-6 text-zinc-400" />
             </div>
-            <h3 className="text-base font-semibold text-gray-900">No coaches yet</h3>
-            <p className="mt-1 text-sm text-gray-500">Add your first coach to get started.</p>
+            <h3 className="text-base font-semibold text-zinc-900">No coaches yet</h3>
+            <p className="mt-1 text-sm text-zinc-500">Add your first coach to get started.</p>
             <Link
               href="/admin/coaches/new"
               className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold"
@@ -169,9 +169,9 @@ export default function AdminCoachesPage() {
             {orderedCoaches.map((coach) => (
               <li
                 key={coach.id}
-                className="flex items-center gap-4 p-3 bg-white border border-gray-200 rounded-lg"
+                className="flex items-center gap-4 p-3 bg-white border border-zinc-200 rounded-lg"
               >
-                <div className="relative w-14 h-14 flex-shrink-0 rounded-md overflow-hidden bg-gray-200">
+                <div className="relative w-14 h-14 flex-shrink-0 rounded-md overflow-hidden bg-zinc-200">
                   {coach.image ? (
                     <Image
                       src={coach.image}
@@ -181,7 +181,7 @@ export default function AdminCoachesPage() {
                       className="object-cover"
                     />
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center text-gray-400">
+                    <div className="absolute inset-0 flex items-center justify-center text-zinc-400">
                       <User2 className="w-5 h-5" />
                     </div>
                   )}
@@ -189,7 +189,7 @@ export default function AdminCoachesPage() {
 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-semibold text-gray-900 truncate">
+                    <h3 className="text-sm font-semibold text-zinc-900 truncate">
                       {coach.name}
                     </h3>
                     {coach.featured && (
@@ -199,8 +199,8 @@ export default function AdminCoachesPage() {
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-gray-500 truncate">{coach.title}</p>
-                  <p className="text-[11px] text-gray-400 mt-0.5 truncate">
+                  <p className="text-xs text-zinc-500 truncate">{coach.title}</p>
+                  <p className="text-[11px] text-zinc-400 mt-0.5 truncate">
                     {coach.champions_count ?? 0} champions · {coach.experience ?? 0} yrs ·{' '}
                     {coach.email}
                   </p>
@@ -210,7 +210,7 @@ export default function AdminCoachesPage() {
                   <Link
                     href={`/admin/coaches/${coach.id}/edit`}
                     aria-label="Edit coach"
-                    className="p-1.5 rounded text-gray-500 hover:bg-gray-100"
+                    className="p-1.5 rounded text-zinc-500 hover:bg-zinc-100"
                   >
                     <Edit2 className="w-4 h-4" />
                   </Link>
@@ -233,15 +233,15 @@ export default function AdminCoachesPage() {
       {deleteId && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl max-w-sm w-full p-5">
-            <h3 className="text-lg font-bold text-gray-900 mb-1">Delete coach?</h3>
-            <p className="text-sm text-gray-600 mb-5">
+            <h3 className="text-lg font-bold text-zinc-900 mb-1">Delete coach?</h3>
+            <p className="text-sm text-zinc-600 mb-5">
               This permanently removes the coach profile. Cannot be undone.
             </p>
             <div className="flex gap-2">
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="flex-1 px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 font-medium"
+                className="flex-1 px-3 py-2 text-sm border border-zinc-300 rounded-lg hover:bg-zinc-50 font-medium"
               >
                 Cancel
               </button>

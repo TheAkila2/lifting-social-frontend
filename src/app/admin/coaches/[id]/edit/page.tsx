@@ -72,23 +72,23 @@ export default function EditCoachPage() {
 
   if (notFound || !coach) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-        <div className="container mx-auto px-4 max-w-3xl">
+      <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+        <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 mb-6">
             <Link
               href="/admin/coaches"
               aria-label="Back to coaches"
-              className="w-9 h-9 rounded-full bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+              className="w-9 h-9 rounded-full bg-white border border-zinc-200 flex items-center justify-center text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50"
             >
               <ArrowLeft className="w-4 h-4" />
             </Link>
-            <h1 className="text-2xl font-bold text-gray-900">Coach not found</h1>
+            <h1 className="text-2xl font-bold text-zinc-900">Coach not found</h1>
           </div>
-          <div className="bg-white border border-gray-200 rounded-xl py-14 text-center">
-            <div className="mx-auto w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center mb-3">
-              <User2 className="w-6 h-6 text-gray-400" />
+          <div className="bg-white border border-zinc-200 rounded-xl py-14 text-center">
+            <div className="mx-auto w-12 h-12 rounded-full bg-zinc-100 flex items-center justify-center mb-3">
+              <User2 className="w-6 h-6 text-zinc-400" />
             </div>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-zinc-500">
               We couldn&apos;t find that coach. They may have been deleted.
             </p>
             <Link

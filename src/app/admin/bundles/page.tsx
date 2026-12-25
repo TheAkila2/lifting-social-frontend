@@ -17,10 +17,10 @@ export default function AdminBundleProducts() {
 
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-        <div className="container mx-auto px-4 max-w-7xl">
+      <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+        <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center">
-            <div className="text-gray-600">Loading...</div>
+            <div className="text-zinc-600">Loading...</div>
           </div>
         </div>
       </div>
@@ -218,12 +218,12 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
                       <div>
-              <h1 className="text-4xl font-bold text-gray-900">Bundle Offers & Combos</h1>
-              <p className="text-gray-600">Manage products in the bundle offers section</p>
+              <h1 className="text-4xl font-bold text-zinc-900">Bundle Offers & Combos</h1>
+              <p className="text-zinc-600">Manage products in the bundle offers section</p>
             </div>
           <button
             onClick={() => {
@@ -248,26 +248,26 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               {/* Basic Info */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Product Name *</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Product Name *</label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="e.g., Premium Bundle Set"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Slug *</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Slug *</label>
                   <input
                     type="text"
                     name="slug"
                     value={formData.slug}
                     onChange={handleInputChange}
                     required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="e.g., premium-bundle-set"
                   />
                 </div>
@@ -276,7 +276,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               {/* Pricing */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Price (LKR) *</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Price (LKR) *</label>
                   <input
                     type="number"
                     name="price"
@@ -285,12 +285,12 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                     required
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="0.00"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Compare Price (LKR)</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Compare Price (LKR)</label>
                   <input
                     type="number"
                     name="comparePrice"
@@ -298,19 +298,19 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                     onChange={handleInputChange}
                     min="0"
                     step="0.01"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="0.00"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Display Order</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Display Order</label>
                   <input
                     type="number"
                     name="displayOrder"
                     value={formData.displayOrder}
                     onChange={handleInputChange}
                     min="0"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="0"
                   />
                 </div>
@@ -318,11 +318,11 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
 
               {/* Images */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Product Images</label>
-                <label className="flex items-center justify-center w-full px-4 py-6 border-2 border-dashed border-gray-300 rounded-lg cursor-pointer hover:bg-gray-50">
+                <label className="block text-sm font-medium text-zinc-700 mb-2">Product Images</label>
+                <label className="flex items-center justify-center w-full px-4 py-6 border-2 border-dashed border-zinc-300 rounded-lg cursor-pointer hover:bg-zinc-50">
                   <div className="text-center">
-                    <FaUpload className="mx-auto text-2xl text-gray-400 mb-2" />
-                    <span className="text-gray-600">
+                    <FaUpload className="mx-auto text-2xl text-zinc-400 mb-2" />
+                    <span className="text-zinc-600">
                       {uploading ? 'Uploading...' : 'Click to upload images'}
                     </span>
                   </div>
@@ -330,7 +330,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                 </label>
                 {formData.images.length > 0 && (
                   <div className="mt-4">
-                    <p className="text-sm font-medium text-gray-700 mb-2">Images ({formData.images.length})</p>
+                    <p className="text-sm font-medium text-zinc-700 mb-2">Images ({formData.images.length})</p>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       {formData.images.map((img, idx) => (
                         <div key={idx} className="relative">
@@ -367,13 +367,13 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
 
               {/* Description */}
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+                <label className="block text-sm font-medium text-zinc-700 mb-2">Description</label>
                 <textarea
                   name="description"
                   value={formData.description}
                   onChange={handleInputChange}
                   rows={4}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                  className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                   placeholder="Product description..."
                 />
               </div>
@@ -381,24 +381,24 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               {/* Category & Details */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Category</label>
                   <input
                     type="text"
                     name="category"
                     value={formData.category}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="e.g., Apparel"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Subcategory</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Subcategory</label>
                   <input
                     type="text"
                     name="subcategory"
                     value={formData.subcategory}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="e.g., T-Shirts"
                   />
                 </div>
@@ -407,19 +407,19 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               {/* Inventory & Stock */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Inventory</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Inventory</label>
                   <input
                     type="number"
                     name="inventory"
                     value={formData.inventory}
                     onChange={handleInputChange}
                     min="0"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                     placeholder="0"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">
                     <input
                       type="checkbox"
                       name="inStock"
@@ -435,13 +435,13 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               {/* Shipping */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Shipping Type</label>
+                  <label className="block text-sm font-medium text-zinc-700 mb-2">Shipping Type</label>
                   <select
                     name="shippingType"
                     value={formData.shippingType}
                     onChange={handleInputChange}
                     title="Choose shipping type for this product"
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                    className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                   >
                     <option value="free">Free Shipping</option>
                     <option value="paid">Paid Shipping</option>
@@ -449,7 +449,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                 </div>
                 {formData.shippingType === 'paid' && (
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-2">Shipping Amount (LKR)</label>
+                    <label className="block text-sm font-medium text-zinc-700 mb-2">Shipping Amount (LKR)</label>
                     <input
                       type="number"
                       name="shippingAmount"
@@ -457,7 +457,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                       onChange={handleInputChange}
                       min="0"
                       step="0.01"
-                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
+                      className="w-full px-4 py-2 border border-zinc-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"
                       placeholder="0.00"
                     />
                   </div>
@@ -465,7 +465,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               </div>
 
               {/* Buttons */}
-              <div className="flex space-x-4 border-t border-gray-200 pt-6">
+              <div className="flex space-x-4 border-t border-zinc-200 pt-6">
                 <button
                   type="submit"
                   className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors"
@@ -479,7 +479,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                     setEditingProduct(null)
                     resetForm()
                   }}
-                  className="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-6 rounded-lg transition-colors"
+                  className="bg-zinc-400 hover:bg-zinc-500 text-white font-bold py-2 px-6 rounded-lg transition-colors"
                 >
                   Cancel
                 </button>
@@ -492,35 +492,35 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
         <div className="bg-white rounded-lg shadow-md overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-100 border-b border-gray-300">
+              <thead className="bg-zinc-100 border-b border-zinc-300">
                 <tr>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Product</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Category</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Price</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Stock</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Order</th>
-                  <th className="px-6 py-3 text-left text-sm font-semibold text-gray-900">Actions</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Product</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Category</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Price</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Stock</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Order</th>
+                  <th className="px-6 py-3 text-left text-sm font-semibold text-zinc-900">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-zinc-200">
                 {loading ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-4 text-center text-gray-500">
+                    <td colSpan={6} className="px-6 py-4 text-center text-zinc-500">
                       Loading...
                     </td>
                   </tr>
                 ) : products.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-6 py-4 text-center text-gray-500">
+                    <td colSpan={6} className="px-6 py-4 text-center text-zinc-500">
                       No products in bundle offers yet. Click "Add Product" to get started.
                     </td>
                   </tr>
                 ) : (
                   products.map((product) => (
-                    <tr key={product.id} className="hover:bg-gray-50">
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900">{product.name}</td>
-                      <td className="px-6 py-4 text-sm text-gray-600">{product.category || '-'}</td>
-                      <td className="px-6 py-4 text-sm font-medium text-gray-900">
+                    <tr key={product.id} className="hover:bg-zinc-50">
+                      <td className="px-6 py-4 text-sm font-medium text-zinc-900">{product.name}</td>
+                      <td className="px-6 py-4 text-sm text-zinc-600">{product.category || '-'}</td>
+                      <td className="px-6 py-4 text-sm font-medium text-zinc-900">
                         LKR {product.price?.toLocaleString()}
                       </td>
                       <td className="px-6 py-4 text-sm">
@@ -532,7 +532,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                           {product.inStock ? 'In Stock' : 'Out of Stock'}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-900">{product.displayOrder || 0}</td>
+                      <td className="px-6 py-4 text-sm text-zinc-900">{product.displayOrder || 0}</td>
                       <td className="px-6 py-4 text-sm">
                         <div className="flex space-x-2">
                           <button

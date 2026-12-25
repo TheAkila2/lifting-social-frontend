@@ -3,7 +3,7 @@ import { Inter, IBM_Plex_Sans, Outfit, Archivo, Montserrat } from 'next/font/goo
 import './globals.css'
 import AnnouncementBar from '@/components/layout/AnnouncementBar'
 import Navbar from '@/components/layout/Navbar'
-import TrustBar from '@/components/layout/TrustBar'
+import ConditionalTrustBar from '@/components/layout/ConditionalTrustBar'
 import ConditionalFooter from '@/components/layout/ConditionalFooter'
 import { Providers } from './providers'
 
@@ -76,7 +76,7 @@ export default function RootLayout({
         <Providers>
           <AnnouncementBar />
           <Navbar />
-          <TrustBar />
+          <ConditionalTrustBar />
           <main className="min-h-screen">
             {children}
           </main>

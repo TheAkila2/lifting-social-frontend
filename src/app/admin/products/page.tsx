@@ -18,10 +18,10 @@ export default function AdminProducts() {
   // Show consistent loading state during hydration
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-        <div className="container mx-auto px-4 max-w-7xl">
+      <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+        <div className="px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-center">
-            <div className="text-gray-600">Loading...</div>
+            <div className="text-zinc-600">Loading...</div>
           </div>
         </div>
       </div>
@@ -276,12 +276,12 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
                       <div>
-              <h1 className="text-4xl font-bold text-gray-900">Products</h1>
-              <p className="text-gray-600">Manage your shop items</p>
+              <h1 className="text-4xl font-bold text-zinc-900">Products</h1>
+              <p className="text-zinc-600">Manage your shop items</p>
             </div>
           <button
             onClick={() => {
@@ -467,7 +467,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                         <div key={index} className="relative group">
                           <div 
                             onClick={() => setMainImage(index)}
-                            className="aspect-square rounded-lg overflow-hidden bg-gray-100 border border-gray-200 cursor-pointer hover:border-gray-400 transition-colors"
+                            className="aspect-square rounded-lg overflow-hidden bg-zinc-100 border border-zinc-200 cursor-pointer hover:border-zinc-400 transition-colors"
                           >
                             {img ? (
                               <img
@@ -674,7 +674,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                   {formData.features.map((feature, index) => (
                     <li
                       key={index}
-                      className="flex items-start justify-between bg-gray-100 px-4 py-3 rounded-lg"
+                      className="flex items-start justify-between bg-zinc-100 px-4 py-3 rounded-lg"
                     >
                       <span className="text-sm whitespace-pre-wrap flex-1 pr-4">{feature}</span>
                       <button
@@ -823,14 +823,14 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                   {products.map((product) => (
                     <tr
                       key={product.id}
-                      className={`border-b border-gray-200 hover:bg-gray-50 ${product.visible === false ? 'opacity-60' : ''}`}
+                      className={`border-b border-zinc-200 hover:bg-zinc-50 ${product.visible === false ? 'opacity-60' : ''}`}
                     >
                       <td className="py-3 px-4">
                         {product.image ? (
                           <img src={product.image} alt={product.name} className="w-12 h-12 object-cover rounded" />
                         ) : (
-                          <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
-                            <FaImage className="text-gray-400" />
+                          <div className="w-12 h-12 bg-zinc-200 rounded flex items-center justify-center">
+                            <FaImage className="text-zinc-400" />
                           </div>
                         )}
                       </td>
@@ -838,7 +838,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                         <div className="flex items-center gap-2">
                           <span>{product.name}</span>
                           {product.visible === false && (
-                            <span className="text-[10px] uppercase tracking-wide bg-gray-200 text-gray-700 px-2 py-0.5 rounded">
+                            <span className="text-[10px] uppercase tracking-wide bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded">
                               Hidden
                             </span>
                           )}
@@ -868,7 +868,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                           <button
                             onClick={() => toggleVisible(product)}
                             title={product.visible === false ? 'Show product on shop' : 'Hide product from shop'}
-                            className={`p-2 ${product.visible === false ? 'text-gray-400 hover:text-gray-600' : 'text-green-600 hover:text-green-700'}`}
+                            className={`p-2 ${product.visible === false ? 'text-zinc-400 hover:text-zinc-600' : 'text-green-600 hover:text-green-700'}`}
                           >
                             {product.visible === false ? <FaEyeSlash /> : <FaEye />}
                           </button>

@@ -168,7 +168,7 @@ export default function AdminReviewsPage() {
         {[1, 2, 3, 4, 5].map((star) => (
           <FaStar
             key={star}
-            className={star <= rating ? 'text-yellow-400' : 'text-gray-300'}
+            className={star <= rating ? 'text-yellow-400' : 'text-zinc-300'}
           />
         ))}
       </div>
@@ -186,7 +186,7 @@ export default function AdminReviewsPage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading reviews...</p>
+          <p className="text-zinc-600">Loading reviews...</p>
         </div>
       </div>
     )
@@ -197,22 +197,22 @@ export default function AdminReviewsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-zinc-50 py-8">
+      <div className="px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Reviews Management</h1>
-          <p className="text-gray-600">Moderate and manage product reviews</p>
+          <h1 className="text-3xl font-bold text-zinc-900 mb-2">Reviews Management</h1>
+          <p className="text-zinc-600">Moderate and manage product reviews</p>
         </div>
 
         {/* Stats Cards */}
         {stats && (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-            <div className="bg-white rounded-[12px] p-6 border border-gray-200 shadow-sm">
+            <div className="bg-white rounded-[12px] p-6 border border-zinc-200 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Total Reviews</p>
-                  <p className="text-2xl font-bold text-gray-900">{stats.totalReviews}</p>
+                  <p className="text-zinc-600 text-sm mb-1">Total Reviews</p>
+                  <p className="text-2xl font-bold text-zinc-900">{stats.totalReviews}</p>
                 </div>
                 <div className="w-12 h-12 bg-blue-100 rounded-[10px] flex items-center justify-center">
                   <FaStar className="text-blue-600 text-xl" />
@@ -220,11 +220,11 @@ export default function AdminReviewsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-[12px] p-6 border border-gray-200 shadow-sm">
+            <div className="bg-white rounded-[12px] p-6 border border-zinc-200 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Average Rating</p>
-                  <p className="text-2xl font-bold text-gray-900">{stats.averageRating}</p>
+                  <p className="text-zinc-600 text-sm mb-1">Average Rating</p>
+                  <p className="text-2xl font-bold text-zinc-900">{stats.averageRating}</p>
                 </div>
                 <div className="w-12 h-12 bg-yellow-100 rounded-[10px] flex items-center justify-center">
                   <FaStar className="text-yellow-600 text-xl" />
@@ -232,11 +232,11 @@ export default function AdminReviewsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-[12px] p-6 border border-gray-200 shadow-sm">
+            <div className="bg-white rounded-[12px] p-6 border border-zinc-200 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">5-Star Reviews</p>
-                  <p className="text-2xl font-bold text-gray-900">{stats.ratingDistribution[5]}</p>
+                  <p className="text-zinc-600 text-sm mb-1">5-Star Reviews</p>
+                  <p className="text-2xl font-bold text-zinc-900">{stats.ratingDistribution[5]}</p>
                 </div>
                 <div className="w-12 h-12 bg-green-100 rounded-[10px] flex items-center justify-center">
                   <FaChartBar className="text-green-600 text-xl" />
@@ -244,11 +244,11 @@ export default function AdminReviewsPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded-[12px] p-6 border border-gray-200 shadow-sm">
+            <div className="bg-white rounded-[12px] p-6 border border-zinc-200 shadow-sm">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-600 text-sm mb-1">Low Ratings (1-2)</p>
-                  <p className="text-2xl font-bold text-gray-900">
+                  <p className="text-zinc-600 text-sm mb-1">Low Ratings (1-2)</p>
+                  <p className="text-2xl font-bold text-zinc-900">
                     {stats.ratingDistribution[1] + stats.ratingDistribution[2]}
                   </p>
                 </div>
@@ -262,8 +262,8 @@ export default function AdminReviewsPage() {
 
         {/* Rating Distribution Chart */}
         {stats && (
-          <div className="bg-white rounded-[12px] p-6 mb-6 border border-gray-200 shadow-sm">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Rating Distribution</h3>
+          <div className="bg-white rounded-[12px] p-6 mb-6 border border-zinc-200 shadow-sm">
+            <h3 className="text-lg font-semibold text-zinc-900 mb-4">Rating Distribution</h3>
             <div className="space-y-3">
               {[5, 4, 3, 2, 1].map((rating) => {
                 const count = stats.ratingDistribution[rating as keyof typeof stats.ratingDistribution]
@@ -271,16 +271,16 @@ export default function AdminReviewsPage() {
                 return (
                   <div key={rating} className="flex items-center gap-3">
                     <div className="flex items-center gap-1 w-20">
-                      <span className="text-sm font-medium text-gray-700">{rating}</span>
+                      <span className="text-sm font-medium text-zinc-700">{rating}</span>
                       <FaStar className="text-yellow-400 text-sm" />
                     </div>
-                    <div className="flex-1 bg-gray-200 rounded-full h-3 overflow-hidden">
+                    <div className="flex-1 bg-zinc-200 rounded-full h-3 overflow-hidden">
                       <div
                         className="bg-yellow-400 h-full transition-all duration-300"
                         style={{ width: `${percentage}%` }}
                       />
                     </div>
-                    <span className="text-sm text-gray-600 w-16 text-right">
+                    <span className="text-sm text-zinc-600 w-16 text-right">
                       {count} ({Math.round(percentage)}%)
                     </span>
                   </div>
@@ -291,17 +291,17 @@ export default function AdminReviewsPage() {
         )}
 
         {/* Filters */}
-        <div className="bg-white rounded-[12px] p-6 mb-6 border border-gray-200 shadow-sm">
+        <div className="bg-white rounded-[12px] p-6 mb-6 border border-zinc-200 shadow-sm">
           <div className="flex items-center gap-4 flex-wrap">
             <div className="flex items-center gap-2">
-              <FaFilter className="text-gray-400" />
-              <span className="text-gray-700 font-medium">Filters:</span>
+              <FaFilter className="text-zinc-400" />
+              <span className="text-zinc-700 font-medium">Filters:</span>
             </div>
 
             <select
               value={ratingFilter}
               onChange={(e) => setRatingFilter(e.target.value)}
-              className="px-4 py-2 border border-gray-300 rounded-[8px] text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="px-4 py-2 border border-zinc-300 rounded-[8px] text-zinc-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="all">All Ratings</option>
               <option value="5">5 Stars</option>
@@ -313,13 +313,13 @@ export default function AdminReviewsPage() {
 
             <div className="flex-1 min-w-[250px]">
               <div className="relative">
-                <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-zinc-400" />
                 <input
                   type="text"
                   placeholder="Search reviews by product or content..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-[8px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full pl-10 pr-4 py-2 border border-zinc-300 rounded-[8px] focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
             </div>
@@ -329,9 +329,9 @@ export default function AdminReviewsPage() {
         {/* Reviews List */}
         <div className="space-y-4">
           {filteredReviews.length === 0 ? (
-            <div className="bg-white rounded-[12px] p-12 border border-gray-200 shadow-sm">
-              <div className="flex flex-col items-center justify-center text-gray-500">
-                <FaStar className="text-4xl mb-3 text-gray-300" />
+            <div className="bg-white rounded-[12px] p-12 border border-zinc-200 shadow-sm">
+              <div className="flex flex-col items-center justify-center text-zinc-500">
+                <FaStar className="text-4xl mb-3 text-zinc-300" />
                 <p className="text-lg font-medium">No reviews found</p>
                 <p className="text-sm">Try adjusting your filters</p>
               </div>
@@ -340,7 +340,7 @@ export default function AdminReviewsPage() {
             filteredReviews.map((review) => (
               <div
                 key={review.id}
-                className="bg-white rounded-[12px] p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow"
+                className="bg-white rounded-[12px] p-6 border border-zinc-200 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
@@ -355,8 +355,8 @@ export default function AdminReviewsPage() {
                           />
                         )}
                         <div>
-                          <p className="font-medium text-gray-900">{review.products.name}</p>
-                          <p className="text-xs text-gray-500">
+                          <p className="font-medium text-zinc-900">{review.products.name}</p>
+                          <p className="text-xs text-zinc-500">
                             {new Date(review.created_at).toLocaleDateString()}
                           </p>
                         </div>
@@ -376,14 +376,14 @@ export default function AdminReviewsPage() {
                           </span>
                         )}
                       </div>
-                      <h3 className="text-lg font-semibold text-gray-900">{review.title}</h3>
+                      <h3 className="text-lg font-semibold text-zinc-900">{review.title}</h3>
                     </div>
 
                     {/* Comment */}
-                    <p className="text-gray-700 mb-3">{review.comment}</p>
+                    <p className="text-zinc-700 mb-3">{review.comment}</p>
 
                     {/* Metadata */}
-                    <div className="flex items-center gap-4 text-sm text-gray-500">
+                    <div className="flex items-center gap-4 text-sm text-zinc-500">
                       <span>Helpful: {review.helpful_count}</span>
                       <span>User: {review.user_id.substring(0, 8)}...</span>
                     </div>
@@ -403,7 +403,7 @@ export default function AdminReviewsPage() {
                     <button
                       onClick={() => handleDeleteReview(review.id)}
                       disabled={deleting}
-                      className="px-4 py-2 bg-red-600 text-white text-sm rounded-[8px] hover:bg-red-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                      className="px-4 py-2 bg-red-600 text-white text-sm rounded-[8px] hover:bg-red-700 transition-colors disabled:bg-zinc-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                     >
                       <FaTrash />
                       Delete
@@ -420,11 +420,11 @@ export default function AdminReviewsPage() {
       {showReviewModal && selectedReview && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-white rounded-[16px] max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-[16px]">
-              <h2 className="text-2xl font-bold text-gray-900">Review Details</h2>
+            <div className="sticky top-0 bg-white border-b border-zinc-200 px-6 py-4 flex items-center justify-between rounded-t-[16px]">
+              <h2 className="text-2xl font-bold text-zinc-900">Review Details</h2>
               <button
                 onClick={() => setShowReviewModal(false)}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
+                className="text-zinc-400 hover:text-zinc-600 transition-colors"
               >
                 <FaTimes className="text-xl" />
               </button>
@@ -434,8 +434,8 @@ export default function AdminReviewsPage() {
               {/* Product */}
               {selectedReview.products && (
                 <div className="mb-6">
-                  <h3 className="text-sm font-medium text-gray-600 mb-2">Product</h3>
-                  <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-[12px]">
+                  <h3 className="text-sm font-medium text-zinc-600 mb-2">Product</h3>
+                  <div className="flex items-center gap-3 p-4 bg-zinc-50 rounded-[12px]">
                     {selectedReview.products.image && (
                       <img
                         src={selectedReview.products.image}
@@ -443,55 +443,55 @@ export default function AdminReviewsPage() {
                         className="w-16 h-16 object-cover rounded-[8px]"
                       />
                     )}
-                    <p className="font-medium text-gray-900">{selectedReview.products.name}</p>
+                    <p className="font-medium text-zinc-900">{selectedReview.products.name}</p>
                   </div>
                 </div>
               )}
 
               {/* Rating */}
               <div className="mb-6">
-                <h3 className="text-sm font-medium text-gray-600 mb-2">Rating</h3>
+                <h3 className="text-sm font-medium text-zinc-600 mb-2">Rating</h3>
                 <div className="flex items-center gap-3">
                   {renderStars(selectedReview.rating)}
-                  <span className="text-2xl font-bold text-gray-900">{selectedReview.rating}/5</span>
+                  <span className="text-2xl font-bold text-zinc-900">{selectedReview.rating}/5</span>
                 </div>
               </div>
 
               {/* Title */}
               <div className="mb-6">
-                <h3 className="text-sm font-medium text-gray-600 mb-2">Title</h3>
-                <p className="text-lg font-semibold text-gray-900">{selectedReview.title}</p>
+                <h3 className="text-sm font-medium text-zinc-600 mb-2">Title</h3>
+                <p className="text-lg font-semibold text-zinc-900">{selectedReview.title}</p>
               </div>
 
               {/* Comment */}
               <div className="mb-6">
-                <h3 className="text-sm font-medium text-gray-600 mb-2">Review</h3>
-                <p className="text-gray-700 bg-gray-50 p-4 rounded-[12px]">{selectedReview.comment}</p>
+                <h3 className="text-sm font-medium text-zinc-600 mb-2">Review</h3>
+                <p className="text-zinc-700 bg-zinc-50 p-4 rounded-[12px]">{selectedReview.comment}</p>
               </div>
 
               {/* Metadata */}
               <div className="mb-6">
-                <h3 className="text-sm font-medium text-gray-600 mb-2">Information</h3>
-                <div className="space-y-2 bg-gray-50 p-4 rounded-[12px]">
+                <h3 className="text-sm font-medium text-zinc-600 mb-2">Information</h3>
+                <div className="space-y-2 bg-zinc-50 p-4 rounded-[12px]">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">User ID:</span>
-                    <span className="text-gray-900 font-mono text-sm">{selectedReview.user_id}</span>
+                    <span className="text-zinc-600">User ID:</span>
+                    <span className="text-zinc-900 font-mono text-sm">{selectedReview.user_id}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Created:</span>
-                    <span className="text-gray-900">{new Date(selectedReview.created_at).toLocaleString()}</span>
+                    <span className="text-zinc-600">Created:</span>
+                    <span className="text-zinc-900">{new Date(selectedReview.created_at).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Updated:</span>
-                    <span className="text-gray-900">{new Date(selectedReview.updated_at).toLocaleString()}</span>
+                    <span className="text-zinc-600">Updated:</span>
+                    <span className="text-zinc-900">{new Date(selectedReview.updated_at).toLocaleString()}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Helpful Count:</span>
-                    <span className="text-gray-900">{selectedReview.helpful_count}</span>
+                    <span className="text-zinc-600">Helpful Count:</span>
+                    <span className="text-zinc-900">{selectedReview.helpful_count}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Verified Purchase:</span>
-                    <span className="text-gray-900">{selectedReview.verified_purchase ? 'Yes' : 'No'}</span>
+                    <span className="text-zinc-600">Verified Purchase:</span>
+                    <span className="text-zinc-900">{selectedReview.verified_purchase ? 'Yes' : 'No'}</span>
                   </div>
                 </div>
               </div>
@@ -501,14 +501,14 @@ export default function AdminReviewsPage() {
                 <button
                   onClick={() => handleDeleteReview(selectedReview.id)}
                   disabled={deleting}
-                  className="flex-1 px-6 py-3 bg-red-600 text-white font-semibold rounded-[10px] hover:bg-red-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                  className="flex-1 px-6 py-3 bg-red-600 text-white font-semibold rounded-[10px] hover:bg-red-700 transition-colors disabled:bg-zinc-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
                   <FaTrash />
                   {deleting ? 'Deleting...' : 'Delete Review'}
                 </button>
                 <button
                   onClick={() => setShowReviewModal(false)}
-                  className="px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-[10px] hover:bg-gray-300 transition-colors"
+                  className="px-6 py-3 bg-zinc-200 text-zinc-700 font-semibold rounded-[10px] hover:bg-zinc-300 transition-colors"
                 >
                   Close
                 </button>

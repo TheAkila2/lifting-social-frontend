@@ -149,18 +149,18 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
+      <div className="px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between mb-8">
                       <div>
-              <h1 className="text-4xl font-bold text-gray-900">RSS Feeds</h1>
-              <p className="text-gray-600 mt-1">Manage blog aggregation sources</p>
+              <h1 className="text-4xl font-bold text-zinc-900">RSS Feeds</h1>
+              <p className="text-zinc-600 mt-1">Manage blog aggregation sources</p>
             </div>
           <div className="flex gap-3">
             <button
               onClick={handleRefreshAll}
               disabled={refreshing}
-              className="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-[10px] flex items-center gap-2 transition-colors disabled:opacity-50"
+              className="bg-zinc-600 hover:bg-zinc-700 text-white px-4 py-2 rounded-[10px] flex items-center gap-2 transition-colors disabled:opacity-50"
             >
               {refreshing ? (
                 <>
@@ -190,30 +190,30 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
 
         {/* Form */}
         {showForm && (
-          <div className="bg-white rounded-[12px] p-6 mb-8 border border-gray-200 shadow-sm">
-            <h2 className="text-2xl font-bold text-gray-900 mb-6">
+          <div className="bg-white rounded-[12px] p-6 mb-8 border border-zinc-200 shadow-sm">
+            <h2 className="text-2xl font-bold text-zinc-900 mb-6">
               {editingFeed ? 'Edit RSS Feed' : 'Add New RSS Feed'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Feed Name *</label>
+                  <label className="block text-sm font-semibold text-zinc-700 mb-2">Feed Name *</label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-[10px] text-gray-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-white border border-zinc-300 rounded-[10px] text-zinc-900 focus:outline-none focus:border-blue-500"
                     placeholder="e.g., Weightlifting House"
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Feed URL *</label>
+                  <label className="block text-sm font-semibold text-zinc-700 mb-2">Feed URL *</label>
                   <input
                     type="url"
                     value={formData.url}
                     onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-[10px] text-gray-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-white border border-zinc-300 rounded-[10px] text-zinc-900 focus:outline-none focus:border-blue-500"
                     placeholder="https://example.com/feed"
                     required
                   />
@@ -221,11 +221,11 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Description</label>
+                <label className="block text-sm font-semibold text-zinc-700 mb-2">Description</label>
                 <textarea
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-4 py-2 bg-white border border-gray-300 rounded-[10px] text-gray-900 focus:outline-none focus:border-blue-500"
+                  className="w-full px-4 py-2 bg-white border border-zinc-300 rounded-[10px] text-zinc-900 focus:outline-none focus:border-blue-500"
                   rows={3}
                   placeholder="Brief description of this feed source"
                 />
@@ -233,11 +233,11 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Category</label>
+                  <label className="block text-sm font-semibold text-zinc-700 mb-2">Category</label>
                   <select
                     value={formData.category}
                     onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-[10px] text-gray-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-white border border-zinc-300 rounded-[10px] text-zinc-900 focus:outline-none focus:border-blue-500"
                   >
                     <option value="Weightlifting">Weightlifting</option>
                     <option value="Training">Training</option>
@@ -247,18 +247,18 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Fetch Interval (hours)</label>
+                  <label className="block text-sm font-semibold text-zinc-700 mb-2">Fetch Interval (hours)</label>
                   <input
                     type="number"
                     value={formData.fetch_interval_hours}
                     onChange={(e) => setFormData({ ...formData, fetch_interval_hours: Number(e.target.value) })}
-                    className="w-full px-4 py-2 bg-white border border-gray-300 rounded-[10px] text-gray-900 focus:outline-none focus:border-blue-500"
+                    className="w-full px-4 py-2 bg-white border border-zinc-300 rounded-[10px] text-zinc-900 focus:outline-none focus:border-blue-500"
                     min="1"
                     max="168"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">Status</label>
+                  <label className="block text-sm font-semibold text-zinc-700 mb-2">Status</label>
                   <label className="flex items-center cursor-pointer">
                     <input
                       type="checkbox"
@@ -266,8 +266,8 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                       onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
                       className="sr-only peer"
                     />
-                    <div className="relative w-11 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
-                    <span className="ml-3 text-sm font-medium text-gray-700">
+                    <div className="relative w-11 h-6 bg-zinc-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-blue-500 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    <span className="ml-3 text-sm font-medium text-zinc-700">
                       {formData.active ? 'Active' : 'Inactive'}
                     </span>
                   </label>
@@ -288,7 +288,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                     setEditingFeed(null)
                     resetForm()
                   }}
-                  className="bg-gray-200 hover:bg-gray-300 text-gray-900 px-6 py-2 rounded-[10px] transition-colors"
+                  className="bg-zinc-200 hover:bg-zinc-300 text-zinc-900 px-6 py-2 rounded-[10px] transition-colors"
                 >
                   Cancel
                 </button>
@@ -299,36 +299,36 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
 
         {/* Feeds List */}
         {loading ? (
-          <div className="text-center text-gray-600 py-12">Loading RSS feeds...</div>
+          <div className="text-center text-zinc-600 py-12">Loading RSS feeds...</div>
         ) : feeds.length === 0 ? (
-          <div className="text-center text-gray-600 py-12">
+          <div className="text-center text-zinc-600 py-12">
             <p>No RSS feeds yet. Add your first feed to start aggregating content.</p>
           </div>
         ) : (
           <div className="space-y-4">
             {feeds.map((feed) => (
-              <div key={feed.id} className="bg-white rounded-[12px] p-6 hover:bg-gray-50 transition-colors border border-gray-200 shadow-sm">
+              <div key={feed.id} className="bg-white rounded-[12px] p-6 hover:bg-zinc-50 transition-colors border border-zinc-200 shadow-sm">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <h3 className="text-xl font-bold text-gray-900">{feed.name}</h3>
+                      <h3 className="text-xl font-bold text-zinc-900">{feed.name}</h3>
                       {feed.active ? (
                         <span className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full flex items-center gap-1">
                           <FaCheck className="text-xs" />
                           Active
                         </span>
                       ) : (
-                        <span className="bg-gray-200 text-gray-600 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+                        <span className="bg-zinc-200 text-zinc-600 text-xs px-2 py-1 rounded-full flex items-center gap-1">
                           <FaTimes className="text-xs" />
                           Inactive
                         </span>
                       )}
-                      <span className="bg-gray-200 text-gray-700 text-xs px-2 py-1 rounded-full">
+                      <span className="bg-zinc-200 text-zinc-700 text-xs px-2 py-1 rounded-full">
                         {feed.category}
                       </span>
                     </div>
                     {feed.description && (
-                      <p className="text-gray-600 text-sm mb-2">{feed.description}</p>
+                      <p className="text-zinc-600 text-sm mb-2">{feed.description}</p>
                     )}
                     <a
                       href={feed.url}
@@ -338,7 +338,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                     >
                       {feed.url}
                     </a>
-                    <div className="flex items-center gap-4 mt-3 text-xs text-gray-600">
+                    <div className="flex items-center gap-4 mt-3 text-xs text-zinc-600">
                       <span className="flex items-center gap-1">
                         <FaClock />
                         Every {feed.fetch_interval_hours}h
@@ -350,7 +350,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                     <button
                       onClick={() => handleRefreshSingle(feed.id, feed.name)}
                       disabled={refreshingId === feed.id}
-                      className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-[10px] transition-colors disabled:opacity-50"
+                      className="p-2 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-[10px] transition-colors disabled:opacity-50"
                       title="Refresh this feed"
                     >
                       {refreshingId === feed.id ? (
@@ -361,7 +361,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                     </button>
                     <button
                       onClick={() => handleEdit(feed)}
-                      className="p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-[10px] transition-colors"
+                      className="p-2 text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100 rounded-[10px] transition-colors"
                       title="Edit feed"
                     >
                       <FaEdit />

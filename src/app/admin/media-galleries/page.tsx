@@ -223,7 +223,7 @@ export default function AdminMediaGalleriesPage() {
 
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-16">
-      <div className="container mx-auto px-4 max-w-5xl">
+      <div className="px-4 sm:px-6 lg:px-8">
         <header className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold text-zinc-900">Media Galleries</h1>

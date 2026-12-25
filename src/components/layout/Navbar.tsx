@@ -28,13 +28,11 @@ const secondaryNavLinks = [
 ]
 
 // On store.theliftingsocial.com (rewritten onto the /shop subtree by
-// middleware.ts) the nav is the shop's own categories, not the main site's
-// sections - those still exist, just back on theliftingsocial.com.
+// middleware.ts) the top nav only needs Home - category navigation already
+// lives in ShopCategoryNav's dropdown row just below, so repeating
+// Apparel/Accessories/Supplements up here would just duplicate it.
 const storeNavLinks = [
   { name: 'Home', href: '/' },
-  { name: 'Apparel', href: '/apparel' },
-  { name: 'Accessories', href: '/accessories' },
-  { name: 'Supplements', href: '/supplements' },
 ]
 
 const storeSecondaryNavLinks = [

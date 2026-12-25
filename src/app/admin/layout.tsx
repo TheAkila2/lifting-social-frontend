@@ -91,7 +91,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <p className="text-zinc-400 text-xs mt-0.5">Admin Dashboard</p>
       </div>
 
-      <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
+      <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-5">
         {NAV_SECTIONS.map((section) => (
           <div key={section.label || 'root'}>
             {section.label && (

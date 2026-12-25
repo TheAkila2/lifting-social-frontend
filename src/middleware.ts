@@ -24,6 +24,11 @@ export function middleware(request: NextRequest) {
   if (!host.startsWith('store.')) return NextResponse.next()
 
   const { pathname } = request.nextUrl
+
+  // Static files in /public (images, fonts, etc.) have a real extension and
+  // must be served as-is, never rewritten onto /shop/*.
+  if (/\.[a-zA-Z0-9]+$/.test(pathname)) return NextResponse.next()
+
   const isPassthrough = PASSTHROUGH_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   )

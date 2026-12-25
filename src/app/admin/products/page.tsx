@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { FaPlus, FaEdit, FaTrash, FaUpload, FaTimes, FaImage, FaEye, FaEyeSlash } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 export default function AdminProducts() {
   const { user } = useAuth()
@@ -278,28 +280,28 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
       <div className="px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
-                      <div>
-              <h1 className="text-4xl font-bold text-zinc-900">Products</h1>
-              <p className="text-zinc-600">Manage your shop items</p>
-            </div>
-          <button
-            onClick={() => {
-              setShowForm(!showForm)
-              setEditingProduct(null)
-              resetForm()
-            }}
-            className="btn-primary flex items-center space-x-2"
-          >
-            <FaPlus />
-            <span>Add Product</span>
-          </button>
-        </div>
+        <AdminPageHeader
+          title="Products"
+          subtitle="Manage your shop items"
+          actions={
+            <button
+              onClick={() => {
+                setShowForm(!showForm)
+                setEditingProduct(null)
+                resetForm()
+              }}
+              className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm px-4 py-2.5 rounded-[10px] transition-colors"
+            >
+              <FaPlus className="text-xs" />
+              <span>Add Product</span>
+            </button>
+          }
+        />
 
         {/* Form */}
         {showForm && (
-          <div className="card mb-8">
-            <h2 className="text-2xl font-bold mb-6">
+          <AdminCard className="mb-6">
+            <h2 className="text-xl font-display font-semibold text-zinc-900 mb-6">
               {editingProduct ? 'Edit Product' : 'Add New Product'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -794,16 +796,16 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                 </button>
               </div>
             </form>
-          </div>
+          </AdminCard>
         )}
 
         {/* Products List */}
-        <div className="card">
-          <h2 className="text-2xl font-bold mb-6">All Products ({products.length})</h2>
+        <AdminCard>
+          <h2 className="text-lg font-display font-semibold text-zinc-900 mb-5">All Products ({products.length})</h2>
           {loading ? (
-            <p className="text-center py-8 text-brand-light/70">Loading...</p>
+            <p className="text-center py-8 text-zinc-500">Loading...</p>
           ) : products.length === 0 ? (
-            <p className="text-center py-8 text-brand-light/70">No products yet. Add your first one!</p>
+            <p className="text-center py-8 text-zinc-500">No products yet. Add your first one!</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -880,7 +882,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
                           </button>
                           <button
                             onClick={() => handleDelete(product.id)}
-                            className="text-blue-400 hover:text-blue-300 p-2"
+                            className="text-red-500 hover:text-red-600 p-2"
                           >
                             <FaTrash />
                           </button>
@@ -892,7 +894,7 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
               </table>
             </div>
           )}
-        </div>
+        </AdminCard>
       </div>
     </div>
   )

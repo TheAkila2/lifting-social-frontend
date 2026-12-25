@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { FaPlus, FaEdit, FaTrash, FaStar, FaCalendar, FaMapMarkerAlt, FaUsers, FaUpload, FaTimes, FaImage } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 interface Event {
   id: string
@@ -237,28 +239,27 @@ export default function AdminEventsPage() {
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
       <div className="px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-8">
-                      <div>
-              <h1 className="text-4xl font-display font-bold text-zinc-900">Manage Events</h1>
-              <p className="text-zinc-600">Create and manage meets, competitions, and announcements</p>
-            </div>
-          <button
-            onClick={() => {
-              setShowForm(!showForm)
-              setEditingEvent(null)
-              resetForm()
-            }}
-            className="btn-primary flex items-center space-x-2"
-          >
-            <FaPlus />
-            <span>Add Event</span>
-          </button>
-        </div>
+        <AdminPageHeader
+          title="Manage Events"
+          subtitle="Create and manage meets, competitions, and announcements"
+          actions={
+            <button
+              onClick={() => {
+                setShowForm(!showForm)
+                setEditingEvent(null)
+                resetForm()
+              }}
+              className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm px-4 py-2.5 rounded-[10px] transition-colors"
+            >
+              <FaPlus className="text-xs" />
+              <span>Add Event</span>
+            </button>
+          }
+        />
 
         {/* Form */}
         {showForm && (
-          <div className="card mb-8">
+          <AdminCard className="mb-6">
             <h2 className="text-2xl font-bold mb-6">
               {editingEvent ? 'Edit Event' : 'Create New Event'}
             </h2>
@@ -596,12 +597,12 @@ export default function AdminEventsPage() {
                 </button>
               </div>
             </form>
-          </div>
+          </AdminCard>
         )}
 
         {/* Events List */}
         <div>
-          <h2 className="text-2xl font-bold mb-6">All Events ({events.length})</h2>
+          <h2 className="text-xl font-display font-semibold text-zinc-900 mb-5">All Events ({events.length})</h2>
           
           {loading ? (
             <div className="text-center py-12">

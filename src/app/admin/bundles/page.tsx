@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { FaPlus, FaEdit, FaTrash, FaUpload, FaTimes, FaImage } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 export default function AdminBundleProducts() {
   const { user } = useAuth()
@@ -220,28 +222,28 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
       <div className="px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
-                      <div>
-              <h1 className="text-4xl font-bold text-zinc-900">Bundle Offers & Combos</h1>
-              <p className="text-zinc-600">Manage products in the bundle offers section</p>
-            </div>
-          <button
-            onClick={() => {
-              setShowForm(!showForm)
-              setEditingProduct(null)
-              resetForm()
-            }}
-            className="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-6 rounded-lg transition-colors flex items-center space-x-2"
-          >
-            <FaPlus />
-            <span>Add Product</span>
-          </button>
-        </div>
+        <AdminPageHeader
+          title="Bundle Offers & Combos"
+          subtitle="Manage products in the bundle offers section"
+          actions={
+            <button
+              onClick={() => {
+                setShowForm(!showForm)
+                setEditingProduct(null)
+                resetForm()
+              }}
+              className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm px-4 py-2.5 rounded-[10px] transition-colors"
+            >
+              <FaPlus className="text-xs" />
+              <span>Add Product</span>
+            </button>
+          }
+        />
 
         {/* Form */}
         {showForm && (
-          <div className="bg-white rounded-lg shadow-md p-8 mb-8">
-            <h2 className="text-2xl font-bold mb-6">
+          <AdminCard className="mb-6">
+            <h2 className="text-xl font-display font-semibold text-zinc-900 mb-6">
               {editingProduct ? 'Edit Bundle Product' : 'Add New Bundle Product'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -485,11 +487,11 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
                 </button>
               </div>
             </form>
-          </div>
+          </AdminCard>
         )}
 
         {/* Products Table */}
-        <div className="bg-white rounded-lg shadow-md overflow-hidden">
+        <AdminCard padded={false} className="overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full">
               <thead className="bg-zinc-100 border-b border-zinc-300">
@@ -555,7 +557,7 @@ function AdminBundleProductsContent({ user, router }: { user: any; router: any }
               </tbody>
             </table>
           </div>
-        </div>
+        </AdminCard>
       </div>
     </div>
   )

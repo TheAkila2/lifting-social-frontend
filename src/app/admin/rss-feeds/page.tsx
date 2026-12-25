@@ -5,6 +5,8 @@ import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { FaPlus, FaEdit, FaTrash, FaSync, FaCheck, FaTimes, FaClock } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 interface RSSFeed {
   id: string
@@ -151,47 +153,47 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
       <div className="px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-8">
-                      <div>
-              <h1 className="text-4xl font-bold text-zinc-900">RSS Feeds</h1>
-              <p className="text-zinc-600 mt-1">Manage blog aggregation sources</p>
-            </div>
-          <div className="flex gap-3">
-            <button
-              onClick={handleRefreshAll}
-              disabled={refreshing}
-              className="bg-zinc-600 hover:bg-zinc-700 text-white px-4 py-2 rounded-[10px] flex items-center gap-2 transition-colors disabled:opacity-50"
-            >
-              {refreshing ? (
-                <>
-                  <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
-                  <span>Refreshing...</span>
-                </>
-              ) : (
-                <>
-                  <FaSync />
-                  <span>Refresh All</span>
-                </>
-              )}
-            </button>
-            <button
-              onClick={() => {
-                setShowForm(!showForm)
-                setEditingFeed(null)
-                resetForm()
-              }}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-[10px] flex items-center gap-2 font-semibold transition-colors"
-            >
-              <FaPlus />
-              <span>Add Feed</span>
-            </button>
-          </div>
-        </div>
+        <AdminPageHeader
+          title="RSS Feeds"
+          subtitle="Manage blog aggregation sources"
+          actions={
+            <>
+              <button
+                onClick={handleRefreshAll}
+                disabled={refreshing}
+                className="bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-sm font-medium px-4 py-2.5 rounded-[10px] flex items-center gap-2 transition-colors disabled:opacity-50"
+              >
+                {refreshing ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-2 border-zinc-400 border-t-transparent" />
+                    <span>Refreshing...</span>
+                  </>
+                ) : (
+                  <>
+                    <FaSync className="text-xs" />
+                    <span>Refresh All</span>
+                  </>
+                )}
+              </button>
+              <button
+                onClick={() => {
+                  setShowForm(!showForm)
+                  setEditingFeed(null)
+                  resetForm()
+                }}
+                className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm px-4 py-2.5 rounded-[10px] transition-colors"
+              >
+                <FaPlus className="text-xs" />
+                <span>Add Feed</span>
+              </button>
+            </>
+          }
+        />
 
         {/* Form */}
         {showForm && (
-          <div className="bg-white rounded-[12px] p-6 mb-8 border border-zinc-200 shadow-sm">
-            <h2 className="text-2xl font-bold text-zinc-900 mb-6">
+          <AdminCard className="mb-6">
+            <h2 className="text-xl font-display font-semibold text-zinc-900 mb-6">
               {editingFeed ? 'Edit RSS Feed' : 'Add New RSS Feed'}
             </h2>
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -294,7 +296,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
                 </button>
               </div>
             </form>
-          </div>
+          </AdminCard>
         )}
 
         {/* Feeds List */}
@@ -307,7 +309,7 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
         ) : (
           <div className="space-y-4">
             {feeds.map((feed) => (
-              <div key={feed.id} className="bg-white rounded-[12px] p-6 hover:bg-zinc-50 transition-colors border border-zinc-200 shadow-sm">
+              <div key={feed.id} className="bg-white rounded-[14px] p-5 sm:p-6 hover:bg-zinc-50 transition-colors border border-zinc-200/80 shadow-soft">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">

@@ -4,6 +4,8 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { FaStar, FaShoppingCart, FaDollarSign, FaBox, FaCalendar, FaRss } from 'react-icons/fa'
 import api from '@/lib/api'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminStatCard from '@/components/admin/AdminStatCard'
 
 interface ShopStats {
   orders: {
@@ -27,17 +29,7 @@ interface ShopStats {
   }>
 }
 
-function StatCard({ icon: Icon, label, value, tint }: { icon: any; label: string; value: string | number; tint: string }) {
-  return (
-    <div className="bg-white rounded-[14px] p-5 border border-zinc-200/80 shadow-soft">
-      <div className={`w-10 h-10 rounded-[10px] flex items-center justify-center mb-3 ${tint}`}>
-        <Icon className="text-base" />
-      </div>
-      <p className="text-2xl font-bold text-zinc-900 font-display">{value}</p>
-      <p className="text-zinc-500 text-xs mt-0.5">{label}</p>
-    </div>
-  )
-}
+const StatCard = AdminStatCard
 
 const statusColor: Record<string, string> = {
   pending: 'text-amber-600 bg-amber-50',
@@ -79,13 +71,11 @@ export default function AdminDashboard() {
   }, [])
 
   return (
-    <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8 max-w-6xl">
-      <div className="mb-6 sm:mb-8">
-        <h1 className="text-2xl sm:text-3xl font-display font-bold text-zinc-900">Overview</h1>
-        <p className="text-zinc-500 text-sm mt-1">
-          Welcome back, {user?.name || 'Admin'}. Use the sidebar to manage any section.
-        </p>
-      </div>
+    <div className="px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <AdminPageHeader
+        title="Overview"
+        subtitle={`Welcome back, ${user?.name || 'Admin'}. Use the sidebar to manage any section.`}
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
         <StatCard

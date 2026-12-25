@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react'
 import ProductGrid from '@/components/shop/ProductGrid'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import ShopCategoryHeader from '@/components/shop/ShopCategoryHeader'
 
 function ProteinContent() {
@@ -12,7 +11,6 @@ function ProteinContent() {
       <ShopCategoryHeader title="Protein" subtitle="Premium whey protein isolates and concentrates. Build muscle and support recovery." />
 
       {/* Navigation */}
-      <ShopCategoryNav />
 
       {/* Products */}
       <div className="bg-zinc-50 min-h-screen">

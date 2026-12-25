@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react'
 import ProductGrid from '@/components/shop/ProductGrid'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import ShopCategoryHeader from '@/components/shop/ShopCategoryHeader'
 
 function PreWorkoutContent() {
@@ -12,7 +11,6 @@ function PreWorkoutContent() {
       <ShopCategoryHeader title="Pre-Workout" subtitle="Energy, focus, and performance. Maximize your training potential." />
 
       {/* Navigation */}
-      <ShopCategoryNav />
 
       {/* Products */}
       <div className="bg-zinc-50 min-h-screen">

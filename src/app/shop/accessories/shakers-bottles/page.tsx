@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react'
 import ProductGrid from '@/components/shop/ProductGrid'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import ShopCategoryHeader from '@/components/shop/ShopCategoryHeader'
 
 function ShakersBottlesContent() {
@@ -10,7 +9,6 @@ function ShakersBottlesContent() {
     <>
       <ShopCategoryHeader title="Shakers & Bottles" subtitle="Protein shakers and water bottles. Mix supplements and stay hydrated during your workouts." />
 
-      <ShopCategoryNav />
 
       <div className="bg-zinc-50 min-h-screen">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12">

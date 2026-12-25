@@ -15,7 +15,7 @@ const categories = [
   },
 ]
 
-const accessoriesCategories = [
+export const accessoriesCategories = [
   { name: 'All Accessories', slug: 'accessories' },
   { name: 'Belts', slug: 'belts' },
   { name: 'Wraps', slug: 'wraps' },
@@ -26,7 +26,7 @@ const accessoriesCategories = [
   { name: 'Shakers/Bottles', slug: 'shakers-bottles' },
 ]
 
-const supplementCategories = [
+export const supplementCategories = [
   { name: 'All Supplements', slug: 'supplements' },
   { name: 'Protein', slug: 'protein' },
   { name: 'Pre-Workout', slug: 'pre-workout' },

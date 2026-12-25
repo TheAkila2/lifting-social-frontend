@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react'
 import ProductGrid from '@/components/shop/ProductGrid'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import ShopCategoryHeader from '@/components/shop/ShopCategoryHeader'
 
 function ApparelContent() {
@@ -12,7 +11,6 @@ function ApparelContent() {
       <ShopCategoryHeader title="Apparel" subtitle="Premium weightlifting apparel for men and women. Performance meets style." />
 
       {/* Navigation */}
-      <ShopCategoryNav />
 
       {/* Products */}
       <div className="bg-zinc-50 min-h-screen">

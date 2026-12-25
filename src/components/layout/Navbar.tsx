@@ -9,33 +9,60 @@ import { useAuth } from '@/contexts/AuthContext'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '@/components/layout/Logo'
 import StoreLogo from '@/components/layout/StoreLogo'
+import { accessoriesCategories, supplementCategories } from '@/components/shop/ShopCategoryNav'
 import api from '@/lib/api'
 
-const mainNavLinks = [
+type NavLink = { name: string; href: string; external?: boolean; dropdown?: { name: string; href: string }[] }
+
+// Shop category links (Apparel/Accessories+dropdown/Supplements+dropdown) now
+// live directly in the top nav - on the main site under /shop/*, on
+// store.theliftingsocial.com under the root paths middleware.ts rewrites
+// onto /shop/* - so this one function builds both from the same category
+// data instead of duplicating the old standalone ShopCategoryNav component.
+function buildShopLinks(prefix: ''  | '/shop'): NavLink[] {
+  return [
+    { name: 'Apparel', href: `${prefix}/apparel` },
+    {
+      name: 'Accessories',
+      href: `${prefix}/accessories`,
+      dropdown: accessoriesCategories.map((c) => ({
+        name: c.name,
+        href: `${prefix}/accessories${c.slug === 'accessories' ? '' : `/${c.slug}`}`,
+      })),
+    },
+    {
+      name: 'Supplements',
+      href: `${prefix}/supplements`,
+      dropdown: supplementCategories.map((c) => ({
+        name: c.name,
+        href: `${prefix}/supplements${c.slug === 'supplements' ? '' : `/${c.slug}`}`,
+      })),
+    },
+  ]
+}
+
+const mainNavLinks: NavLink[] = [
   { name: 'Home', href: '/' },
   { name: 'Live', href: '/live' },
-  { name: 'Shop', href: '/shop' },
+  ...buildShopLinks('/shop'),
   { name: 'Coaching', href: '/coaching' },
   { name: 'Media', href: '/sports-media' },
   { name: 'News', href: '/news' },
   { name: 'Events', href: '/events' },
 ]
 
-const secondaryNavLinks = [
+const secondaryNavLinks: NavLink[] = [
   { name: 'LiftSync', href: 'https://liftsync.theliftingsocial.com', external: true },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
 ]
 
-// On store.theliftingsocial.com (rewritten onto the /shop subtree by
-// middleware.ts) the top nav only needs Home - category navigation already
-// lives in ShopCategoryNav's dropdown row just below, so repeating
-// Apparel/Accessories/Supplements up here would just duplicate it.
-const storeNavLinks = [
+const storeNavLinks: NavLink[] = [
   { name: 'Home', href: '/' },
+  ...buildShopLinks(''),
 ]
 
-const storeSecondaryNavLinks = [
+const storeSecondaryNavLinks: NavLink[] = [
   { name: 'Main Site', href: 'https://theliftingsocial.com', external: true },
   { name: 'Contact', href: '/contact' },
 ]
@@ -51,12 +78,16 @@ export default function Navbar() {
   const [searchResults, setSearchResults] = useState<any[]>([])
   const [searchLoading, setSearchLoading] = useState(false)
   const [hasLiveEvents, setHasLiveEvents] = useState(false)
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+  const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
+  const [dropdownRefs, setDropdownRefs] = useState<Record<string, HTMLButtonElement | null>>({})
   const { totalItems } = useCart()
   const { user, logout } = useAuth()
   const router = useRouter()
   const pathname = usePathname()
   const userMenuRef = useRef<HTMLDivElement>(null)
   const searchRef = useRef<HTMLDivElement>(null)
+  const navDropdownContainerRef = useRef<HTMLDivElement>(null)
 
   // Ensure component is hydrated before rendering user-dependent content
   useEffect(() => {
@@ -127,10 +158,28 @@ export default function Navbar() {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
         setSearchOpen(false)
       }
+      if (
+        openDropdown &&
+        navDropdownContainerRef.current &&
+        !navDropdownContainerRef.current.contains(event.target as Node) &&
+        !(event.target as HTMLElement).closest('[data-nav-dropdown]')
+      ) {
+        setOpenDropdown(null)
+      }
     }
     document.addEventListener('mousedown', handleClickOutside)
     return () => document.removeEventListener('mousedown', handleClickOutside)
-  }, [])
+  }, [openDropdown])
+
+  // Close the open category dropdown on scroll, same as the old standalone
+  // ShopCategoryNav used to - its fixed-position menu would otherwise drift
+  // away from its trigger button.
+  useEffect(() => {
+    if (!openDropdown) return
+    const handleScroll = () => setOpenDropdown(null)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [openDropdown])
 
   // Search functionality
   useEffect(() => {
@@ -196,26 +245,81 @@ export default function Navbar() {
             </Link>
 
             {/* Main Navigation - Desktop - Centered */}
-            <div className="hidden md:flex items-center space-x-1 sm:space-x-3 md:space-x-6 lg:space-x-8 absolute left-1/2 transform -translate-x-1/2">
-              {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  className={`font-sans py-2 text-sm md:text-[15px] font-medium tracking-normal transition-colors duration-200 ${
-                    isActive(link.href)
-                      ? 'text-zinc-900'
-                      : 'text-zinc-500 hover:text-zinc-900'
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5">
+            <div
+              ref={navDropdownContainerRef}
+              className="hidden md:flex items-center space-x-1 sm:space-x-3 md:space-x-6 lg:space-x-8 absolute left-1/2 transform -translate-x-1/2"
+            >
+              {navLinks.map((link) =>
+                link.dropdown ? (
+                  <button
+                    key={link.name}
+                    ref={(el) => setDropdownRefs((prev) => ({ ...prev, [link.name]: el }))}
+                    onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
+                    className={`font-sans py-2 text-sm md:text-[15px] font-medium tracking-normal transition-colors duration-200 inline-flex items-center gap-1 ${
+                      isActive(link.href) ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900'
+                    }`}
+                  >
                     {link.name}
-                    {link.name === 'Live' && hasLiveEvents && (
-                      <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                    )}
-                  </span>
-                </Link>
-              ))}
+                    <motion.span
+                      animate={{ rotate: openDropdown === link.name ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="inline-flex"
+                    >
+                      <ChevronDown size={14} />
+                    </motion.span>
+                  </button>
+                ) : (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    className={`font-sans py-2 text-sm md:text-[15px] font-medium tracking-normal transition-colors duration-200 ${
+                      isActive(link.href)
+                        ? 'text-zinc-900'
+                        : 'text-zinc-500 hover:text-zinc-900'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      {link.name}
+                      {link.name === 'Live' && hasLiveEvents && (
+                        <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                      )}
+                    </span>
+                  </Link>
+                )
+              )}
             </div>
+
+            {/* Category dropdown panels (Accessories/Supplements) - fixed
+                position under whichever trigger button is open */}
+            {navLinks.map((link) => {
+              if (!link.dropdown) return null
+              const triggerEl = dropdownRefs[link.name]
+              if (openDropdown !== link.name || !triggerEl) return null
+              const rect = triggerEl.getBoundingClientRect()
+              return (
+                <motion.div
+                  key={link.name}
+                  data-nav-dropdown
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.15 }}
+                  style={{ position: 'fixed', top: rect.bottom + 4, left: rect.left }}
+                  className="bg-white border border-zinc-200 rounded-[8px] shadow-lg py-2 min-w-[180px] z-50"
+                >
+                  {link.dropdown.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpenDropdown(null)}
+                      className="block px-3 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm text-zinc-900 hover:bg-zinc-50 transition-colors"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </motion.div>
+              )
+            })}
 
             {/* Right Side Actions */}
             <div className="flex items-center gap-1">
@@ -463,25 +567,64 @@ export default function Navbar() {
                 <div className="space-y-6">
                   {/* Main Links */}
                   <div className="space-y-1">
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.name}
-                        href={link.href}
-                        onClick={() => setIsMobileMenuOpen(false)}
-                        className={`flex items-center px-4 py-3 text-base font-medium rounded-[10px] transition-all duration-200 ${
-                          isActive(link.href)
-                            ? 'text-zinc-900 bg-zinc-100'
-                            : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50'
-                        }`}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          {link.name}
-                          {link.name === 'Live' && hasLiveEvents && (
-                            <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                    {navLinks.map((link) =>
+                      link.dropdown ? (
+                        <div key={link.name}>
+                          <button
+                            onClick={() => setMobileExpanded(mobileExpanded === link.name ? null : link.name)}
+                            className={`w-full flex items-center justify-between px-4 py-3 text-base font-medium rounded-[10px] transition-all duration-200 ${
+                              isActive(link.href)
+                                ? 'text-zinc-900 bg-zinc-100'
+                                : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50'
+                            }`}
+                          >
+                            {link.name}
+                            <motion.span
+                              animate={{ rotate: mobileExpanded === link.name ? 180 : 0 }}
+                              transition={{ duration: 0.2 }}
+                              className="inline-flex"
+                            >
+                              <ChevronDown size={16} />
+                            </motion.span>
+                          </button>
+                          {mobileExpanded === link.name && (
+                            <div className="pl-6 py-1 space-y-1">
+                              {link.dropdown.map((item) => (
+                                <Link
+                                  key={item.href}
+                                  href={item.href}
+                                  onClick={() => {
+                                    setIsMobileMenuOpen(false)
+                                    setMobileExpanded(null)
+                                  }}
+                                  className="block px-4 py-2 text-sm text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 rounded-[8px] transition-colors"
+                                >
+                                  {item.name}
+                                </Link>
+                              ))}
+                            </div>
                           )}
-                        </span>
-                      </Link>
-                    ))}
+                        </div>
+                      ) : (
+                        <Link
+                          key={link.name}
+                          href={link.href}
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className={`flex items-center px-4 py-3 text-base font-medium rounded-[10px] transition-all duration-200 ${
+                            isActive(link.href)
+                              ? 'text-zinc-900 bg-zinc-100'
+                              : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50'
+                          }`}
+                        >
+                          <span className="inline-flex items-center gap-2">
+                            {link.name}
+                            {link.name === 'Live' && hasLiveEvents && (
+                              <span className="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                            )}
+                          </span>
+                        </Link>
+                      )
+                    )}
                   </div>
 
                   {/* Divider */}

@@ -2,7 +2,6 @@
 
 import { Suspense } from 'react'
 import ProductGrid from '@/components/shop/ProductGrid'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import ShopCategoryHeader from '@/components/shop/ShopCategoryHeader'
 
 function SupplementsContent() {
@@ -12,7 +11,6 @@ function SupplementsContent() {
       <ShopCategoryHeader title="Shop Supplements / Nutrition" subtitle="Fuel your performance. Premium supplements and nutrition for strength, recovery, and results." />
 
       {/* Navigation */}
-      <ShopCategoryNav />
 
       {/* Products */}
       <div className="bg-zinc-50 min-h-screen">

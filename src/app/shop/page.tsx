@@ -6,7 +6,6 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import ShopHeader from '@/components/shop/ShopHeader'
-import ShopCategoryNav from '@/components/shop/ShopCategoryNav'
 import FeaturedProducts from '@/components/shop/FeaturedProducts'
 import OffersDeals from '@/components/shop/OffersDeals'
 import BundleOffers from '@/components/shop/BundleOffers'
@@ -165,8 +164,11 @@ function ShopContent() {
   return (
     <>
       <ShopHeader />
-      <ShopCategoryNav />
-      
+      {/* Category navigation now lives in the main Navbar's
+          Apparel/Accessories/Supplements dropdowns (both on the main site
+          and on store.theliftingsocial.com), so this row would just
+          duplicate it. */}
+
       {/* Featured Products Section */}
       <FeaturedProducts />
 

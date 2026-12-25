@@ -11,13 +11,31 @@ export default function OffersDeals() {
   const [loading, setLoading] = useState(true)
   const { addItem } = useCart()
 
+  // Groups products into apparel/accessories/supplements so a single
+  // category's sale (e.g. all supplements) can't crowd out the others -
+  // caps each bucket at 2, interleaved, for max 6 shown.
+  const bucketOf = (p: any) => {
+    const c = p.category?.toLowerCase()
+    if (c === 'men' || c === 'women') return 'apparel'
+    if (c === 'accessories' || c === 'supplements') return c
+    return 'other'
+  }
+
   const fetchDealProducts = () => {
     api
       .get(`/products?t=${Date.now()}`)
       .then((res) => {
-        // Filter products with discounts (comparePrice > price)
         const deals = res.data.filter((p: any) => p.comparePrice && p.comparePrice > p.price)
-        setProducts(deals.slice(0, 6)) // Show max 6 deal products
+
+        const perBucket: Record<string, any[]> = {}
+        for (const deal of deals) {
+          const bucket = bucketOf(deal)
+          perBucket[bucket] = perBucket[bucket] || []
+          if (perBucket[bucket].length < 2) perBucket[bucket].push(deal)
+        }
+
+        const balanced = Object.values(perBucket).flat().slice(0, 6)
+        setProducts(balanced)
         setLoading(false)
       })
       .catch((err) => {

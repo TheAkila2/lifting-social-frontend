@@ -6,9 +6,12 @@ import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import ShopHeader from '@/components/shop/ShopHeader'
+import CategoryTiles from '@/components/shop/CategoryTiles'
 import FeaturedProducts from '@/components/shop/FeaturedProducts'
+import NewArrivals from '@/components/shop/NewArrivals'
 import OffersDeals from '@/components/shop/OffersDeals'
 import BundleOffers from '@/components/shop/BundleOffers'
+import TestimonialsStrip from '@/components/shop/TestimonialsStrip'
 import RecentlyViewed from '@/components/shop/RecentlyViewed'
 import api from '@/lib/api'
 
@@ -181,8 +184,16 @@ function ShopContent() {
           and on store.theliftingsocial.com), so this row would just
           duplicate it. */}
 
+      {/* Equal-weight category tiles - so the homepage doesn't read as a
+          single category's store just because that category currently has
+          more stock or more active deals. */}
+      <CategoryTiles />
+
       {/* Featured Products Section */}
       <FeaturedProducts />
+
+      {/* New Arrivals Section - sorted by recency across every category */}
+      <NewArrivals />
 
       {/* Offers & Deals Section */}
       <OffersDeals />
@@ -192,6 +203,9 @@ function ShopContent() {
 
       {/* Three Category Sections */}
       <CategorySections />
+
+      {/* Customer Testimonials */}
+      <TestimonialsStrip />
 
       {/* Recently Viewed Section */}
       <RecentlyViewed />

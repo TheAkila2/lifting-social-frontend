@@ -189,15 +189,6 @@ function ShopContent() {
   return (
     <>
       <ShopHeader />
-
-      {/* Brand mission strip */}
-      <section className="bg-white py-6 sm:py-8 border-b border-zinc-100">
-        <p className="text-center text-sm sm:text-base text-zinc-600 max-w-2xl mx-auto px-4">
-          <span className="font-display font-semibold text-zinc-900">Lift. Train. Inspire.</span>{' '}
-          Bringing Sri Lankan weightlifting closer to its athletes and fans, one order at a time.
-        </p>
-      </section>
-
       {/* Category navigation now lives in the main Navbar's
           Apparel/Accessories/Supplements dropdowns (both on the main site
           and on store.theliftingsocial.com), so this row would just

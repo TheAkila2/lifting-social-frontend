@@ -227,11 +227,7 @@ export default function ProductDetailPage() {
             >
               {images[selectedImage] ? (
                 <div
-                  className={`absolute inset-0 ${
-                    product.category === 'supplements'
-                      ? 'bg-contain bg-no-repeat bg-center'
-                      : 'bg-cover bg-center'
-                  }`}
+                  className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                   style={{ backgroundImage: `url(${images[selectedImage]})` }}
                 />
               ) : (
@@ -263,7 +259,7 @@ export default function ProductDetailPage() {
                   >
                     {img ? (
                       <div
-                        className="absolute inset-0 bg-cover bg-center"
+                        className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                         style={{ backgroundImage: `url(${img})` }}
                       />
                     ) : (

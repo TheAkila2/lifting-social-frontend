@@ -284,7 +284,7 @@ export default function ProductGrid({ filters }: ProductGridProps) {
                   <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
                     {product.image ? (
                       <div
-                        className="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500 ease-out"
+                        className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-110 transition-transform duration-500 ease-out"
                         style={{ backgroundImage: `url(${product.image})` }}
                       />
                     ) : (

@@ -112,7 +112,7 @@ export default function OffersDeals() {
                     <div className="relative aspect-square bg-zinc-100 overflow-hidden">
                       {product.image ? (
                         <div 
-                          className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
+                          className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-105 transition-transform duration-500"
                           style={{ backgroundImage: `url(${product.image})` }} 
                         />
                       ) : (

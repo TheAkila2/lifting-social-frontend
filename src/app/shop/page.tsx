@@ -47,7 +47,7 @@ function ProductCard({ product }: { product: any }) {
                 alt={product.name}
                 width={800}
                 height={800}
-                className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
+                className="h-full w-full object-contain group-hover:scale-110 transition-transform duration-500 ease-out"
               />
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">

@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
-import { ArrowRight, X } from 'lucide-react'
+import { ArrowRight, X, ShoppingBag } from 'lucide-react'
 import { useState, useEffect, useMemo } from 'react'
 import api from '@/lib/api'
 import { useCart } from '@/contexts/CartContext'
@@ -278,14 +278,14 @@ export default function ProductGrid({ filters }: ProductGridProps) {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
             >
-              <div className="group bg-white rounded-[12px] overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1">
+              <div className="group bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-xl hover:border-zinc-300 transition-all duration-350 hover:-translate-y-1.5">
                 {/* Product Image */}
                 <Link href={`/shop/product/${product._id || product.id}`}>
-                  <div className="relative aspect-square bg-zinc-100 overflow-hidden">
+                  <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
                     {product.image ? (
-                      <div 
-                        className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                        style={{ backgroundImage: `url(${product.image})` }} 
+                      <div
+                        className="absolute inset-0 bg-cover bg-center group-hover:scale-110 transition-transform duration-500 ease-out"
+                        style={{ backgroundImage: `url(${product.image})` }}
                       />
                     ) : (
                       <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">
@@ -296,36 +296,32 @@ export default function ProductGrid({ filters }: ProductGridProps) {
                     )}
 
                     {/* Badges */}
-                    <div className="absolute top-2 left-2 flex flex-col gap-1">
+                    <div className="absolute top-2.5 left-2.5 flex flex-col gap-1.5">
                       {product.comparePrice && product.comparePrice > product.price && (
-                        <span className="bg-brand-accent text-white px-2 py-0.5 rounded-full text-[10px] font-medium">
-                          {Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)}% OFF
+                        <span className="bg-red-600 text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide shadow-sm">
+                          {Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)}% Off
                         </span>
                       )}
                       {product.featured && !product.comparePrice && (
-                        <span className="bg-zinc-900 text-white px-2 py-0.5 rounded-full text-[10px] font-medium">
+                        <span className="bg-zinc-900 text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide shadow-sm">
                           Featured
                         </span>
                       )}
                     </div>
 
-
-
-                    {/* Quick Add */}
-                    <div className="absolute inset-x-0 bottom-0 p-2.5 sm:p-3 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-                      <button 
-                        onClick={(e) => {
-                          e.preventDefault()
-                          e.stopPropagation()
-                          handleQuickAdd(product)
-                        }}
-                        disabled={product.inStock === false}
-                        className="w-full bg-zinc-900 hover:bg-zinc-800 text-white py-1.5 sm:py-2 rounded-[6px] text-xs sm:text-sm font-medium flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        aria-label="Add to cart"
-                      >
-                        <span>Quick Add</span>
-                      </button>
-                    </div>
+                    {/* Quick Add - floating icon button, always visible on touch, hover reveal on desktop */}
+                    <button
+                      onClick={(e) => {
+                        e.preventDefault()
+                        e.stopPropagation()
+                        handleQuickAdd(product)
+                      }}
+                      disabled={product.inStock === false}
+                      className="absolute bottom-2.5 right-2.5 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-zinc-900 shadow-lg flex items-center justify-center sm:opacity-0 sm:translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300 hover:bg-zinc-900 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                      aria-label="Quick add to cart"
+                    >
+                      <ShoppingBag className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={2} />
+                    </button>
 
                     {/* Out of Stock Overlay */}
                     {product.inStock === false && (
@@ -339,26 +335,26 @@ export default function ProductGrid({ filters }: ProductGridProps) {
                 </Link>
 
                 {/* Product Info */}
-                <Link href={`/shop/product/${product._id || product.id}`} className="block p-2.5 sm:p-3">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-medium text-zinc-400 uppercase tracking-wider">
+                <Link href={`/shop/product/${product._id || product.id}`} className="block p-3 sm:p-4">
+                  <div className="flex items-center justify-between mb-1.5">
+                    <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
                       {product.category}
                     </span>
                     {product.shippingType === 'free' && (
-                      <span className="font-display text-red-600 font-semibold text-xs">
+                      <span className="font-display text-emerald-600 font-semibold text-[10px] sm:text-xs uppercase tracking-wide">
                         Free Delivery
                       </span>
                     )}
                   </div>
-                  <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 mt-0.5 mb-1 line-clamp-2 group-hover:text-brand-accent transition-colors">
+                  <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mb-1.5 line-clamp-2 leading-snug group-hover:text-brand-accent transition-colors">
                     {product.name}
                   </h3>
-                  <div className="flex items-center gap-1.5 text-xs sm:text-sm">
-                    <span className="font-display font-bold text-sm sm:text-base text-zinc-900">
+                  <div className="flex items-baseline gap-2">
+                    <span className="font-display font-bold text-base sm:text-lg text-zinc-900">
                       LKR {product.price?.toLocaleString()}
                     </span>
                     {product.comparePrice && (
-                      <span className="text-zinc-400 text-xs line-through">
+                      <span className="text-zinc-400 text-xs sm:text-sm line-through">
                         LKR {product.comparePrice.toLocaleString()}
                       </span>
                     )}

@@ -35,36 +35,48 @@ function ProductCard({ product }: { product: any }) {
       className="group h-full"
     >
       <Link href={`/shop/product/${product._id || product.id}`} className="block h-full">
-        <div className="bg-white rounded-[12px] overflow-hidden border border-zinc-100 shadow-soft hover:shadow-card-hover transition-all duration-350 hover:-translate-y-1 h-full flex flex-col">
+        <div className="bg-white rounded-[16px] overflow-hidden border border-zinc-200/80 shadow-soft hover:shadow-xl hover:border-zinc-300 transition-all duration-350 hover:-translate-y-1.5 h-full flex flex-col">
           {/* Product Image */}
-          <div className="relative aspect-square bg-zinc-100 overflow-hidden">
+          <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
             {product.image ? (
               <Image
                 src={product.image}
                 alt={product.name}
                 width={800}
                 height={800}
-                className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="h-full w-full object-cover group-hover:scale-110 transition-transform duration-500 ease-out"
               />
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">
                 <span className="text-white font-display font-semibold text-lg text-center px-4">{product.name}</span>
               </div>
             )}
+            {product.comparePrice && product.comparePrice > product.price && (
+              <span className="absolute top-2.5 left-2.5 bg-red-600 text-white px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide shadow-sm">
+                {Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)}% Off
+              </span>
+            )}
           </div>
-          
+
           {/* Product Info */}
-          <div className="p-4 flex flex-col flex-grow">
-            <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
+          <div className="p-3 sm:p-4 flex flex-col flex-grow">
+            <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">
               {product.category}
             </span>
-            <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 group-hover:text-brand-accent transition-colors flex-grow">
+            <h3 className="font-display font-semibold text-sm sm:text-base text-zinc-900 mt-1.5 mb-2 line-clamp-2 leading-snug group-hover:text-brand-accent transition-colors flex-grow">
               {product.name}
             </h3>
             <div className="flex items-center justify-between">
-              <span className="font-display font-bold text-lg text-zinc-900">
-                LKR {product.price?.toLocaleString()}
-              </span>
+              <div className="flex items-baseline gap-2">
+                <span className="font-display font-bold text-base sm:text-lg text-zinc-900">
+                  LKR {product.price?.toLocaleString()}
+                </span>
+                {product.comparePrice && (
+                  <span className="text-zinc-400 text-xs line-through">
+                    LKR {product.comparePrice.toLocaleString()}
+                  </span>
+                )}
+              </div>
               <ArrowRight className="w-4 h-4 text-zinc-300 group-hover:text-brand-accent group-hover:translate-x-0.5 transition-all" />
             </div>
           </div>

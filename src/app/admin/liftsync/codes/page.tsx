@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import api from '@/lib/api'
 import { FaPlus, FaCopy, FaBan } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 interface ActivationCode {
   id: string
@@ -120,38 +122,42 @@ function CodesContent() {
 
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
-      <div className="px-4 sm:px-6 lg:px-8">        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-4xl font-bold text-zinc-900 mb-2">LiftSync Licenses</h1>
-            <p className="text-zinc-600">Generate and manage desktop app activation codes</p>
-          </div>
-          <button onClick={() => setShowForm((v) => !v)} className="btn-primary flex items-center gap-2">
-            <FaPlus /> Generate Codes
-          </button>
-        </div>
+      <div className="px-4 sm:px-6 lg:px-8">
+        <AdminPageHeader
+          title="LiftSync Licenses"
+          subtitle="Generate and manage desktop app activation codes"
+          actions={
+            <button
+              onClick={() => setShowForm((v) => !v)}
+              className="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-sm px-4 py-2.5 rounded-[10px] transition-colors"
+            >
+              <FaPlus className="text-xs" /> Generate Codes
+            </button>
+          }
+        />
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <div className="card">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <AdminCard>
             <div className="text-sm text-zinc-500 mb-1">Total codes</div>
             <div className="text-3xl font-bold text-zinc-900">{codes.length}</div>
-          </div>
-          <div className="card">
+          </AdminCard>
+          <AdminCard>
             <div className="text-sm text-zinc-500 mb-1">Active</div>
             <div className="text-3xl font-bold text-green-600">{activeCount}</div>
-          </div>
-          <div className="card">
+          </AdminCard>
+          <AdminCard>
             <div className="text-sm text-zinc-500 mb-1">Expiring in 7 days</div>
             <div className="text-3xl font-bold text-amber-600">{expiringSoonCount}</div>
-          </div>
-          <div className="card">
+          </AdminCard>
+          <AdminCard>
             <div className="text-sm text-zinc-500 mb-1">Revoked</div>
             <div className="text-3xl font-bold text-red-600">{revokedCount}</div>
-          </div>
+          </AdminCard>
         </div>
 
         {showForm && (
-          <div className="card mb-8 max-w-xl">
-            <h2 className="text-lg font-semibold text-zinc-900 mb-4">Generate activation codes</h2>
+          <AdminCard className="mb-6 max-w-xl">
+            <h2 className="text-lg font-display font-semibold text-zinc-900 mb-4">Generate activation codes</h2>
             <form onSubmit={handleGenerate} className="space-y-4">
               <div>
                 <label className="block text-sm font-semibold mb-2">Expires on *</label>
@@ -198,10 +204,10 @@ function CodesContent() {
                 </button>
               </div>
             </form>
-          </div>
+          </AdminCard>
         )}
 
-        <div className="card">
+        <AdminCard>
           {loading ? (
             <div className="text-zinc-600 py-8 text-center">Loading...</div>
           ) : codes.length === 0 ? (
@@ -261,7 +267,7 @@ function CodesContent() {
               </tbody>
             </table>
           )}
-        </div>
+        </AdminCard>
       </div>
     </div>
   )

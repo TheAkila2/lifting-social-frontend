@@ -3,6 +3,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import api from '@/lib/api'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
+import AdminCard from '@/components/admin/AdminCard'
 
 interface AppUser {
   id: string
@@ -55,12 +57,10 @@ function UsersContent() {
 
   return (
     <div className="min-h-screen bg-zinc-50 pt-6 pb-12">
-      <div className="px-4 sm:px-6 lg:px-8">        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-zinc-900 mb-2">LiftSync App Users</h1>
-          <p className="text-zinc-600">Everyone who has signed into the LiftSync desktop app</p>
-        </div>
+      <div className="px-4 sm:px-6 lg:px-8">
+        <AdminPageHeader title="LiftSync App Users" subtitle="Everyone who has signed into the LiftSync desktop app" />
 
-        <div className="card">
+        <AdminCard>
           {loading ? (
             <div className="text-zinc-600 py-8 text-center">Loading...</div>
           ) : users.length === 0 ? (
@@ -106,7 +106,7 @@ function UsersContent() {
               </tbody>
             </table>
           )}
-        </div>
+        </AdminCard>
       </div>
     </div>
   )

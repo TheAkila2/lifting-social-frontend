@@ -11,6 +11,7 @@ import {
   FaTimes,
   FaChartBar
 } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
 
 interface Review {
   id: string
@@ -199,11 +200,7 @@ export default function AdminReviewsPage() {
   return (
     <div className="min-h-screen bg-zinc-50 py-8">
       <div className="px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-zinc-900 mb-2">Reviews Management</h1>
-          <p className="text-zinc-600">Moderate and manage product reviews</p>
-        </div>
+        <AdminPageHeader title="Reviews Management" subtitle="Moderate and manage product reviews" />
 
         {/* Stats Cards */}
         {stats && (

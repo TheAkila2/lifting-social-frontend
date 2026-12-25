@@ -17,6 +17,7 @@ import {
   FaBox,
   FaPaperPlane
 } from 'react-icons/fa'
+import AdminPageHeader from '@/components/admin/AdminPageHeader'
 
 interface OrderItem {
   productId: string
@@ -308,11 +309,7 @@ export default function AdminOrdersPage() {
   return (
     <div className="min-h-screen bg-zinc-50 py-8">
       <div className="px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-zinc-900 mb-2">Order Management</h1>
-          <p className="text-zinc-600">Manage and track customer orders</p>
-        </div>
+        <AdminPageHeader title="Order Management" subtitle="Manage and track customer orders" />
 
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">

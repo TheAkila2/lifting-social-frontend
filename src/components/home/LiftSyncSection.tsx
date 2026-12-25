@@ -14,7 +14,7 @@ export default function LiftSyncSection() {
     <section className="py-12 sm:py-16 md:py-20 bg-white">
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="rounded-3xl border border-zinc-100 shadow-soft bg-white px-5 py-8 sm:px-10 sm:py-12 md:px-14 md:py-14">
-          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-stretch">
             <motion.div
               initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -36,7 +36,7 @@ export default function LiftSyncSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="order-1 md:order-2 text-center md:text-left"
+              className="order-1 md:order-2 text-center md:text-left flex flex-col justify-center"
             >
               <span className="text-xs font-semibold tracking-widest uppercase text-[#407bff]">
                 A LiftingSocial product

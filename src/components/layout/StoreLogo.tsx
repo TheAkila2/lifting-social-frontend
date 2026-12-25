@@ -10,7 +10,7 @@ export default function StoreLogo({ className = '' }: Props) {
   return (
     <div className={`flex items-center ${className}`}>
       <Image
-        src="/liftingsocial store logo.png"
+        src="/liftingsocial-store-logo.png"
         alt="Lifting Social Store"
         width={1172}
         height={171}

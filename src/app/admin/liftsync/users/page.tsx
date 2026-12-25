@@ -2,9 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
-import Link from 'next/link'
 import api from '@/lib/api'
-import { FaArrowLeft } from 'react-icons/fa'
 
 interface AppUser {
   id: string
@@ -24,7 +22,7 @@ export default function LiftSyncUsersPage() {
 
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="text-gray-600">Loading...</div>
         </div>
@@ -56,13 +54,8 @@ function UsersContent() {
   }, [load])
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
-      <div className="container mx-auto px-4 max-w-7xl">
-        <Link href="/admin" className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 mb-4">
-          <FaArrowLeft /> Back to Dashboard
-        </Link>
-
-        <div className="mb-8">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
+      <div className="container mx-auto px-4 max-w-7xl">        <div className="mb-8">
           <h1 className="text-4xl font-bold text-gray-900 mb-2">LiftSync App Users</h1>
           <p className="text-gray-600">Everyone who has signed into the LiftSync desktop app</p>
         </div>

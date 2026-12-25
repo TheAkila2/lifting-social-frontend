@@ -4,8 +4,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
-import Link from 'next/link'
-import { FaPlus, FaEdit, FaTrash, FaArrowLeft, FaUpload, FaTimes, FaImage, FaEye, FaEyeSlash } from 'react-icons/fa'
+import { FaPlus, FaEdit, FaTrash, FaUpload, FaTimes, FaImage, FaEye, FaEyeSlash } from 'react-icons/fa'
 
 export default function AdminProducts() {
   const { user } = useAuth()
@@ -19,7 +18,7 @@ export default function AdminProducts() {
   // Show consistent loading state during hydration
   if (!mounted || !user) {
     return (
-      <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+      <div className="min-h-screen bg-gray-50 pt-6 pb-12">
         <div className="container mx-auto px-4 max-w-7xl">
           <div className="flex items-center justify-center">
             <div className="text-gray-600">Loading...</div>
@@ -277,18 +276,13 @@ function AdminProductsContent({ user, router }: { user: any; router: any }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
-            <Link href="/admin" className="text-gray-600 hover:text-gray-900 transition-colors">
-              <FaArrowLeft className="text-2xl" />
-            </Link>
-            <div>
+                      <div>
               <h1 className="text-4xl font-bold text-gray-900">Products</h1>
               <p className="text-gray-600">Manage your shop items</p>
             </div>
-          </div>
           <button
             onClick={() => {
               setShowForm(!showForm)

@@ -4,8 +4,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
-import Link from 'next/link'
-import { FaPlus, FaEdit, FaTrash, FaArrowLeft, FaSync, FaCheck, FaTimes, FaClock } from 'react-icons/fa'
+import { FaPlus, FaEdit, FaTrash, FaSync, FaCheck, FaTimes, FaClock } from 'react-icons/fa'
 
 interface RSSFeed {
   id: string
@@ -150,18 +149,13 @@ function AdminRSSFeedsContent({ user, router }: { user: any; router: any }) {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
-            <Link href="/admin" className="text-gray-600 hover:text-gray-900 transition-colors">
-              <FaArrowLeft className="text-2xl" />
-            </Link>
-            <div>
+                      <div>
               <h1 className="text-4xl font-bold text-gray-900">RSS Feeds</h1>
               <p className="text-gray-600 mt-1">Manage blog aggregation sources</p>
             </div>
-          </div>
           <div className="flex gap-3">
             <button
               onClick={handleRefreshAll}

@@ -194,7 +194,7 @@ export default function HeroCarouselAdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
       <div className="container mx-auto px-4 max-w-3xl">
         <header className="mb-6">
           <h1 className="text-2xl font-bold text-gray-900">Hero Carousel</h1>

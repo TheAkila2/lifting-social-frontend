@@ -109,7 +109,7 @@ export default function AdminCoachesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
       <div className="container mx-auto px-4 max-w-4xl">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 mb-6">

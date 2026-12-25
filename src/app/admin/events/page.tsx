@@ -4,8 +4,7 @@ import { useState, useEffect } from 'react'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
-import Link from 'next/link'
-import { FaPlus, FaEdit, FaTrash, FaArrowLeft, FaStar, FaCalendar, FaMapMarkerAlt, FaUsers, FaUpload, FaTimes, FaImage } from 'react-icons/fa'
+import { FaPlus, FaEdit, FaTrash, FaStar, FaCalendar, FaMapMarkerAlt, FaUsers, FaUpload, FaTimes, FaImage } from 'react-icons/fa'
 
 interface Event {
   id: string
@@ -236,19 +235,14 @@ export default function AdminEventsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 pt-28 pb-12">
+    <div className="min-h-screen bg-gray-50 pt-6 pb-12">
       <div className="container mx-auto px-4 max-w-7xl">
         {/* Header */}
         <div className="flex items-center justify-between mb-8">
-          <div className="flex items-center space-x-4">
-            <Link href="/admin" className="text-gray-600 hover:text-gray-900">
-              <FaArrowLeft className="text-2xl" />
-            </Link>
-            <div>
+                      <div>
               <h1 className="text-4xl font-display font-bold text-gray-900">Manage Events</h1>
               <p className="text-gray-600">Create and manage meets, competitions, and announcements</p>
             </div>
-          </div>
           <button
             onClick={() => {
               setShowForm(!showForm)

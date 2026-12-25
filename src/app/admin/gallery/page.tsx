@@ -352,7 +352,7 @@ export default function GalleryManagementPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 pt-28 pb-16">
+    <div className="min-h-screen bg-zinc-50 pt-6 pb-16">
       <div className="container mx-auto px-4 max-w-5xl">
         <header className="mb-8">
           <h1 className="font-display text-2xl font-bold text-zinc-900">Gallery Management</h1>

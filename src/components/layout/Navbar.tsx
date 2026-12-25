@@ -80,7 +80,7 @@ export default function Navbar() {
   const [hasLiveEvents, setHasLiveEvents] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null)
-  const [dropdownRefs, setDropdownRefs] = useState<Record<string, HTMLButtonElement | null>>({})
+  const dropdownRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const { totalItems } = useCart()
   const { user, logout } = useAuth()
   const router = useRouter()
@@ -253,7 +253,7 @@ export default function Navbar() {
                 link.dropdown ? (
                   <button
                     key={link.name}
-                    ref={(el) => setDropdownRefs((prev) => ({ ...prev, [link.name]: el }))}
+                    ref={(el) => { dropdownRefs.current[link.name] = el }}
                     onClick={() => setOpenDropdown(openDropdown === link.name ? null : link.name)}
                     className={`font-sans py-2 text-sm md:text-[15px] font-medium tracking-normal transition-colors duration-200 inline-flex items-center gap-1 ${
                       isActive(link.href) ? 'text-zinc-900' : 'text-zinc-500 hover:text-zinc-900'
@@ -293,7 +293,7 @@ export default function Navbar() {
                 position under whichever trigger button is open */}
             {navLinks.map((link) => {
               if (!link.dropdown) return null
-              const triggerEl = dropdownRefs[link.name]
+              const triggerEl = dropdownRefs.current[link.name]
               if (openDropdown !== link.name || !triggerEl) return null
               const rect = triggerEl.getBoundingClientRect()
               return (

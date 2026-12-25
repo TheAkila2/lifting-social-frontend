@@ -123,7 +123,7 @@ export default function NewArrivals() {
                   <div className="relative aspect-square bg-gradient-to-b from-zinc-50 to-zinc-100 overflow-hidden">
                     {product.image ? (
                       <div
-                        className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-110 transition-transform duration-500 ease-out"
+                        className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                         style={{ backgroundImage: `url(${product.image})` }}
                       />
                     ) : (
@@ -173,15 +173,10 @@ export default function NewArrivals() {
                 </Link>
 
                 <Link href={`/shop/product/${product._id || product.id}`} className="block p-4">
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="mb-2">
                     <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
                       {product.category}
                     </span>
-                    {product.shippingType === 'free' && (
-                      <span className="font-display text-emerald-600 font-semibold text-xs uppercase tracking-wide">
-                        Free Delivery
-                      </span>
-                    )}
                   </div>
                   <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 group-hover:text-brand-accent transition-colors">
                     {product.name}

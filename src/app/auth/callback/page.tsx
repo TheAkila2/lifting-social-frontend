@@ -69,6 +69,13 @@ export default function AuthCallbackPage() {
         localStorage.setItem('userData', JSON.stringify(userData))
         sessionStorage.setItem('userData', JSON.stringify(userData))
 
+        const postLoginRedirect = sessionStorage.getItem('postLoginRedirect')
+        if (postLoginRedirect) {
+          sessionStorage.removeItem('postLoginRedirect')
+          window.location.href = postLoginRedirect
+          return
+        }
+
         window.location.href = userData.role === 'admin' ? '/admin' : '/'
       } catch (err: any) {
         console.error('Auth callback error:', err)

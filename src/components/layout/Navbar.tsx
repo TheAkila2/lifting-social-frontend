@@ -63,7 +63,7 @@ const storeNavLinks: NavLink[] = [
 ]
 
 const storeSecondaryNavLinks: NavLink[] = [
-  { name: 'Main Site', href: 'https://theliftingsocial.com', external: true },
+  { name: 'LiftingSocial Main Site', href: 'https://theliftingsocial.com', external: true },
   { name: 'Contact', href: '/contact' },
 ]
 
@@ -664,9 +664,9 @@ export default function Navbar() {
                         </Link>
                         <button
                           onClick={handleLogout}
-                          className="flex items-center w-full px-4 py-3 text-base text-zinc-600 hover:text-zinc-900 hover:bg-zinc-50 rounded-[10px] transition-all duration-200"
+                          className="flex items-center justify-center w-full px-4 py-3 text-base font-medium text-white bg-red-600 hover:bg-red-700 rounded-[10px] transition-all duration-200 mt-1"
                         >
-                          <LogOut className="w-4 h-4 mr-3 flex-shrink-0" />
+                          <LogOut className="w-4 h-4 mr-2 flex-shrink-0" />
                           Logout
                         </button>
                       </div>

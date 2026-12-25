@@ -87,7 +87,7 @@ export default function BundleOffers() {
                   <div className="relative aspect-square bg-zinc-100 overflow-hidden">
                     {product.image ? (
                       <div 
-                        className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-105 transition-transform duration-500"
+                        className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                         style={{ backgroundImage: `url(${product.image})` }} 
                       />
                     ) : (
@@ -133,15 +133,10 @@ export default function BundleOffers() {
 
                 {/* Product Info */}
                 <Link href={`/shop/product/${product._id || product.id}`} className="block p-2.5 sm:p-3 bg-white">
-                  <div className="flex items-center justify-between mb-1">
+                  <div className="mb-1">
                     <span className="text-[10px] sm:text-xs font-medium text-zinc-400 uppercase tracking-wider">
                       {product.category}
                     </span>
-                    {product.shippingType === 'free' && (
-                      <span className="font-display text-red-600 font-semibold text-xs">
-                        Free Delivery
-                      </span>
-                    )}
                   </div>
                   <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 mt-0.5 sm:mt-1 mb-1 sm:mb-1.5 line-clamp-2 group-hover:text-zinc-700 transition-colors">
                     {product.name}

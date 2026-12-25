@@ -47,7 +47,7 @@ function ProductCard({ product }: { product: any }) {
                 alt={product.name}
                 width={800}
                 height={800}
-                className="h-full w-full object-contain group-hover:scale-110 transition-transform duration-500 ease-out"
+                className="h-full w-full object-contain"
               />
             ) : (
               <div className="absolute inset-0 bg-gradient-to-br from-zinc-800 to-zinc-900 flex items-center justify-center">
@@ -173,7 +173,7 @@ function CategorySections() {
             {/* Products - horizontal scroll strip on mobile, grid from sm up */}
             <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6 mb-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
               {section.products.map((product) => (
-                <div key={product._id || product.id} className="w-[46vw] max-w-[200px] shrink-0 snap-start sm:w-auto sm:max-w-none">
+                <div key={product._id || product.id} className="w-[280px] sm:w-auto shrink-0 snap-start">
                   <ProductCard product={product} />
                 </div>
               ))}

@@ -104,7 +104,7 @@ export default function OffersDeals() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
-                className="w-[46vw] max-w-[200px] shrink-0 snap-start sm:w-auto sm:max-w-none"
+                className="w-[280px] sm:w-auto shrink-0 snap-start"
               >
                 <div className="group bg-white rounded-lg sm:rounded-[12px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-350 hover:-translate-y-1 h-full">
                   {/* Product Image */}
@@ -112,7 +112,7 @@ export default function OffersDeals() {
                     <div className="relative aspect-square bg-zinc-100 overflow-hidden">
                       {product.image ? (
                         <div 
-                          className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-105 transition-transform duration-500"
+                          className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                           style={{ backgroundImage: `url(${product.image})` }} 
                         />
                       ) : (
@@ -168,15 +168,10 @@ export default function OffersDeals() {
 
                   {/* Product Info */}
                   <Link href={`/shop/product/${product._id || product.id}`} className="block p-2.5 sm:p-3 bg-white">
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="mb-1">
                       <span className="text-[10px] sm:text-xs font-medium text-zinc-400 uppercase tracking-wider">
                         {product.category}
                       </span>
-                      {product.shippingType === 'free' && (
-                        <span className="font-display text-red-600 font-semibold text-xs">
-                          Free Delivery
-                        </span>
-                      )}
                     </div>
                     <h3 className="font-display font-semibold text-xs sm:text-sm text-zinc-900 mt-0.5 sm:mt-1 mb-1 sm:mb-1.5 line-clamp-2 group-hover:text-zinc-700 transition-colors">
                       {product.name}

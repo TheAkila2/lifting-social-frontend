@@ -125,7 +125,7 @@ export default function FeaturedProducts() {
                   <div className="relative aspect-square bg-zinc-100 overflow-hidden">
                     {product.image ? (
                       <div 
-                        className="absolute inset-0 bg-contain bg-no-repeat bg-center group-hover:scale-105 transition-transform duration-500"
+                        className="absolute inset-0 bg-contain bg-no-repeat bg-center"
                         style={{ backgroundImage: `url(${product.image})` }} 
                       />
                     ) : (
@@ -182,15 +182,10 @@ export default function FeaturedProducts() {
 
                 {/* Product Info */}
                 <Link href={`/shop/product/${product._id || product.id}`} className="block p-4">
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="mb-2">
                     <span className="text-xs font-medium text-zinc-400 uppercase tracking-wider">
                       {product.category}
                     </span>
-                    {product.shippingType === 'free' && (
-                      <span className="font-display text-red-600 font-semibold text-xs">
-                        Free Delivery
-                      </span>
-                    )}
                   </div>
                   <h3 className="font-display font-semibold text-base text-zinc-900 mt-1 mb-2 line-clamp-2 group-hover:text-blue-600 transition-colors">
                     {product.name}

@@ -15,6 +15,7 @@ import {
 } from 'react-icons/fa'
 import api from '@/lib/api'
 import { useCart } from '@/contexts/CartContext'
+import { useAuth } from '@/contexts/AuthContext'
 import ProductReviews from '@/components/reviews/ProductReviews'
 import RatingSummary from '@/components/reviews/RatingSummary'
 import RelatedProducts from '@/components/shop/RelatedProducts'
@@ -82,6 +83,7 @@ export default function ProductDetailPage() {
   const params = useParams()
   const router = useRouter()
   const { addItem } = useCart()
+  const { user } = useAuth()
 
   const [product, setProduct] = useState<Product | null>(null)
   const [loading, setLoading] = useState(true)
@@ -139,6 +141,13 @@ export default function ProductDetailPage() {
 
   const handleBuyNow = () => {
     if (!product) return
+
+    if (!user) {
+      alert('Please sign in to continue with your purchase.')
+      sessionStorage.setItem('postLoginRedirect', `/shop/product/${product._id || product.id}`)
+      router.push('/login')
+      return
+    }
 
     sessionStorage.setItem('buyNowItem', JSON.stringify({
       id: product._id || product.id || '',

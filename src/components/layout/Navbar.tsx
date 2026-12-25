@@ -8,6 +8,7 @@ import { useCart } from '@/contexts/CartContext'
 import { useAuth } from '@/contexts/AuthContext'
 import { motion, AnimatePresence } from 'framer-motion'
 import Logo from '@/components/layout/Logo'
+import StoreLogo from '@/components/layout/StoreLogo'
 import api from '@/lib/api'
 
 const mainNavLinks = [
@@ -193,12 +194,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-14 sm:h-16 md:h-18">
             {/* Logo - Left Corner */}
             <Link href="/" className="flex items-center group mr-3 sm:mr-4 shrink-0">
-              <Logo />
-              {isStoreDomain && (
-                <span className="ml-2 font-nav font-bold text-xs sm:text-sm tracking-[0.15em] uppercase text-zinc-900">
-                  Store
-                </span>
-              )}
+              {isStoreDomain ? <StoreLogo /> : <Logo />}
             </Link>
 
             {/* Main Navigation - Desktop - Centered */}
@@ -454,7 +450,7 @@ export default function Navbar() {
               <div className="p-5 sm:p-6">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-8 pb-4 border-b border-zinc-100">
-                  <Logo />
+                  {isStoreDomain ? <StoreLogo /> : <Logo />}
                   <button
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="p-2 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-50 rounded-[8px] sm:rounded-[10px] transition-all duration-200 flex-shrink-0"

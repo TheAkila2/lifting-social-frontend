@@ -36,7 +36,7 @@ export default function LiftSyncSection() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="order-1 md:order-2 text-center md:text-left flex flex-col justify-center"
+              className="order-1 md:order-2 text-center md:text-left flex flex-col justify-center items-center md:items-start"
             >
               <span className="text-xs font-semibold tracking-widest uppercase text-[#407bff]">
                 A LiftingSocial product

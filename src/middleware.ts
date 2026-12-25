@@ -19,24 +19,39 @@ const PASSTHROUGH_PREFIXES = [
   '/api',
 ]
 
+// Forwarded to every request so server components can recover the public,
+// pre-rewrite URL (via next/headers) when building canonical links/metadata -
+// after a rewrite, request.nextUrl inside a page reflects the *internal*
+// /shop/* path, not what's actually in the visitor's address bar.
+function withPublicUrlHeaders(request: NextRequest) {
+  const headers = new Headers(request.headers)
+  headers.set('x-public-pathname', request.nextUrl.pathname)
+  headers.set('x-public-host', request.headers.get('host') || '')
+  return headers
+}
+
 export function middleware(request: NextRequest) {
   const host = request.headers.get('host') || ''
-  if (!host.startsWith('store.')) return NextResponse.next()
+  const headers = withPublicUrlHeaders(request)
+
+  if (!host.startsWith('store.')) {
+    return NextResponse.next({ request: { headers } })
+  }
 
   const { pathname } = request.nextUrl
 
   // Static files in /public (images, fonts, etc.) have a real extension and
   // must be served as-is, never rewritten onto /shop/*.
-  if (/\.[a-zA-Z0-9]+$/.test(pathname)) return NextResponse.next()
+  if (/\.[a-zA-Z0-9]+$/.test(pathname)) return NextResponse.next({ request: { headers } })
 
   const isPassthrough = PASSTHROUGH_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
   )
-  if (isPassthrough) return NextResponse.next()
+  if (isPassthrough) return NextResponse.next({ request: { headers } })
 
   const url = request.nextUrl.clone()
   url.pathname = pathname === '/' ? '/shop' : `/shop${pathname}`
-  return NextResponse.rewrite(url)
+  return NextResponse.rewrite(url, { request: { headers } })
 }
 
 export const config = {

@@ -10,3 +10,4 @@ Disallow: /payment-callback
 Disallow: /order-confirmation
 
 Sitemap: https://theliftingsocial.com/sitemap.xml
+Sitemap: https://store.theliftingsocial.com/sitemap.xml

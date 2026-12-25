@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Get Coaching',
+  title: 'Coaching',
   description: 'Get coaching from certified Olympic weightlifting coaches who have produced national champions.',
 }
 

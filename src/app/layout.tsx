@@ -44,7 +44,15 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  title: 'Premium Gear for Champions',
+  // A template gives every subpage a consistent "<Page> | LiftingSocial"
+  // title instead of the previous mix of bare/unbranded titles (e.g. plain
+  // "Login", "Fitness Events") that showed up inconsistently in Google's
+  // search result sitelinks. The default (homepage, or any page with no
+  // title of its own) is just the brand name.
+  title: {
+    default: 'LiftingSocial | Build for Champions',
+    template: '%s | LiftingSocial',
+  },
   description:
     'Premium gear for champions with supplements and nutrition, coaching, media support, fitness events, and the Lifting Social story.',
   keywords: 'premium gear, supplements, nutrition, coaching, media support, fitness events, lifting social',
@@ -53,7 +61,8 @@ export const metadata: Metadata = {
     icon: '/logo.svg',
   },
   openGraph: {
-    title: 'Premium Gear for Champions',
+    siteName: 'LiftingSocial',
+    title: 'LiftingSocial | Build for Champions',
     description: 'Shop premium gear, supplements, coaching, media support, and fitness events from Lifting Social.',
     type: 'website',
   },

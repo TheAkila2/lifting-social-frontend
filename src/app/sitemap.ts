@@ -3,6 +3,11 @@ import { MetadataRoute } from 'next'
 export const revalidate = 3600 // regenerate at most once per hour
 
 const SITE_URL = 'https://theliftingsocial.com'
+// store.theliftingsocial.com is the same shop content, rewritten onto /shop/*
+// by middleware.ts, but indexed under its own domain/brand ("LiftingSocial
+// Store") with self-referencing canonicals - so it needs its own sitemap
+// entries too, at the un-prefixed paths visitors actually see there.
+const STORE_SITE_URL = 'https://store.theliftingsocial.com'
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
 
 type SitemapEntry = MetadataRoute.Sitemap[number]
@@ -97,6 +102,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }))
 
+  // Store-domain entries: only the shop paths, at the paths store.* actually
+  // serves them under (strip the /shop prefix - '/shop/apparel' -> '/apparel').
+  const storeEntries: MetadataRoute.Sitemap = staticRoutes
+    .filter(({ path }) => path === '/shop' || path.startsWith('/shop/'))
+    .map(({ path, changeFrequency, priority }) => ({
+      url: `${STORE_SITE_URL}${path === '/shop' ? '' : path.replace(/^\/shop/, '')}`,
+      lastModified: now,
+      changeFrequency,
+      priority,
+    }))
+
   // Fetch dynamic data in parallel; never let one failure tank the sitemap
   const [products, events, coaches, articles] = await Promise.all([
     safeFetch<any>('/products'),
@@ -110,6 +126,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!id) return []
     const entry: SitemapEntry = {
       url: `${SITE_URL}/shop/product/${id}`,
+      lastModified: pickDate(p?.updated_at ?? p?.updatedAt ?? p?.created_at ?? p?.createdAt),
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    }
+    return [entry]
+  })
+
+  const storeProductEntries: MetadataRoute.Sitemap = products.flatMap((p) => {
+    const id = p?._id ?? p?.id
+    if (!id) return []
+    const entry: SitemapEntry = {
+      url: `${STORE_SITE_URL}/product/${id}`,
       lastModified: pickDate(p?.updated_at ?? p?.updatedAt ?? p?.created_at ?? p?.createdAt),
       changeFrequency: 'weekly',
       priority: 0.6,
@@ -160,5 +188,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [entry]
   })
 
-  return [...staticEntries, ...productEntries, ...eventEntries, ...coachEntries, ...articleEntries]
+  return [
+    ...staticEntries,
+    ...storeEntries,
+    ...productEntries,
+    ...storeProductEntries,
+    ...eventEntries,
+    ...coachEntries,
+    ...articleEntries,
+  ]
 }

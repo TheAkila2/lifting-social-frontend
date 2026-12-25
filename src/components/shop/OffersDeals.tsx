@@ -93,17 +93,18 @@ export default function OffersDeals() {
           </p>
         </div>
 
-        {/* Products Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8">
+        {/* Products - horizontal scroll strip on mobile, grid from sm up */}
+        <div className="flex sm:grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3 md:gap-4 mb-4 sm:mb-6 md:mb-8 overflow-x-auto sm:overflow-visible snap-x snap-mandatory scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
           {products.map((product, index) => {
             const discount = Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)
-            
+
             return (
               <motion.div
                 key={product._id || product.id}
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: index * 0.1 }}
+                className="w-[46vw] max-w-[200px] shrink-0 snap-start sm:w-auto sm:max-w-none"
               >
                 <div className="group bg-white rounded-lg sm:rounded-[12px] overflow-hidden shadow-md hover:shadow-xl transition-all duration-350 hover:-translate-y-1 h-full">
                   {/* Product Image */}

@@ -26,11 +26,27 @@ const secondaryNavLinks = [
   { name: 'Contact', href: '/contact' },
 ]
 
+// On store.theliftingsocial.com (rewritten onto the /shop subtree by
+// middleware.ts) the nav is the shop's own categories, not the main site's
+// sections - those still exist, just back on theliftingsocial.com.
+const storeNavLinks = [
+  { name: 'Home', href: '/' },
+  { name: 'Apparel', href: '/apparel' },
+  { name: 'Accessories', href: '/accessories' },
+  { name: 'Supplements', href: '/supplements' },
+]
+
+const storeSecondaryNavLinks = [
+  { name: 'Main Site', href: 'https://theliftingsocial.com', external: true },
+  { name: 'Contact', href: '/contact' },
+]
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false)
   const [isHydrated, setIsHydrated] = useState(false)
+  const [isStoreDomain, setIsStoreDomain] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [searchResults, setSearchResults] = useState<any[]>([])
@@ -46,8 +62,12 @@ export default function Navbar() {
   // Ensure component is hydrated before rendering user-dependent content
   useEffect(() => {
     setIsHydrated(true)
+    setIsStoreDomain(window.location.hostname.startsWith('store.'))
     console.log('🔵 Navbar hydrated. User from useAuth():', user?.email || 'NULL')
   }, [])
+
+  const navLinks = isStoreDomain ? storeNavLinks : mainNavLinks
+  const navSecondaryLinks = isStoreDomain ? storeSecondaryNavLinks : secondaryNavLinks
   
   // Debug: Log whenever user changes
   useEffect(() => {
@@ -174,11 +194,16 @@ export default function Navbar() {
             {/* Logo - Left Corner */}
             <Link href="/" className="flex items-center group mr-3 sm:mr-4 shrink-0">
               <Logo />
+              {isStoreDomain && (
+                <span className="ml-2 font-nav font-bold text-xs sm:text-sm tracking-[0.15em] uppercase text-zinc-900">
+                  Store
+                </span>
+              )}
             </Link>
 
             {/* Main Navigation - Desktop - Centered */}
             <div className="hidden md:flex items-center space-x-1 sm:space-x-3 md:space-x-6 lg:space-x-8 absolute left-1/2 transform -translate-x-1/2">
-              {mainNavLinks.map((link) => (
+              {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
@@ -444,7 +469,7 @@ export default function Navbar() {
                 <div className="space-y-6">
                   {/* Main Links */}
                   <div className="space-y-1">
-                    {mainNavLinks.map((link) => (
+                    {navLinks.map((link) => (
                       <Link
                         key={link.name}
                         href={link.href}
@@ -470,7 +495,7 @@ export default function Navbar() {
 
                   {/* Secondary Links */}
                   <div className="space-y-1">
-                    {secondaryNavLinks.map((link) => (
+                    {navSecondaryLinks.map((link) => (
                       <Link
                         key={link.name}
                         href={link.href}

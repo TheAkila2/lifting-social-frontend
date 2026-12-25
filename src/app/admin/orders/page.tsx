@@ -15,7 +15,8 @@ import {
   FaClock,
   FaCheckCircle,
   FaTimesCircle,
-  FaBox
+  FaBox,
+  FaPaperPlane
 } from 'react-icons/fa'
 
 interface OrderItem {
@@ -42,6 +43,9 @@ interface Order {
   billing_address: any
   tracking_number?: string
   notes?: string
+  admin_note?: string
+  payment_gateway?: 'stripe' | 'payhere'
+  customer?: { name?: string; email?: string; phone?: string } | null
   created_at: string
   updated_at: string
 }
@@ -56,7 +60,9 @@ export default function AdminOrdersPage() {
   const [showOrderModal, setShowOrderModal] = useState(false)
   const [updating, setUpdating] = useState(false)
   const [deleting, setDeleting] = useState(false)
-  
+  const [resending, setResending] = useState(false)
+  const [notificationResult, setNotificationResult] = useState<{ emailSent: boolean; smsSent: boolean; error?: string } | null>(null)
+
   // Filters
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [paymentFilter, setPaymentFilter] = useState<string>('all')
@@ -65,6 +71,7 @@ export default function AdminOrdersPage() {
   // Form states for order update
   const [newStatus, setNewStatus] = useState('')
   const [trackingNumber, setTrackingNumber] = useState('')
+  const [adminNote, setAdminNote] = useState('')
 
   useEffect(() => {
     if (!authLoading && (!user || user.role !== 'admin')) {
@@ -91,9 +98,12 @@ export default function AdminOrdersPage() {
     }
 
     if (searchQuery) {
-      filtered = filtered.filter(order => 
-        order.order_number.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        order.user_id.toLowerCase().includes(searchQuery.toLowerCase())
+      const q = searchQuery.toLowerCase()
+      filtered = filtered.filter(order =>
+        order.order_number.toLowerCase().includes(q) ||
+        order.user_id.toLowerCase().includes(q) ||
+        order.customer?.name?.toLowerCase().includes(q) ||
+        order.customer?.email?.toLowerCase().includes(q)
       )
     }
 
@@ -125,6 +135,8 @@ export default function AdminOrdersPage() {
     setSelectedOrder(order)
     setNewStatus(order.order_status)
     setTrackingNumber(order.tracking_number || '')
+    setAdminNote(order.admin_note || '')
+    setNotificationResult(null)
     setShowOrderModal(true)
   }
 
@@ -144,15 +156,16 @@ export default function AdminOrdersPage() {
           },
           body: JSON.stringify({
             orderStatus: newStatus,
-            trackingNumber: trackingNumber || undefined
+            trackingNumber: trackingNumber || undefined,
+            adminNote
           })
         }
       )
 
       if (response.ok) {
+        const data = await response.json()
+        setNotificationResult(data.notification || null)
         await fetchOrders()
-        setShowOrderModal(false)
-        setSelectedOrder(null)
       } else {
         alert('Failed to update order')
       }
@@ -161,6 +174,35 @@ export default function AdminOrdersPage() {
       alert('Failed to update order')
     } finally {
       setUpdating(false)
+    }
+  }
+
+  const handleResendNotification = async () => {
+    if (!selectedOrder) return
+
+    setResending(true)
+    setNotificationResult(null)
+    try {
+      const token = sessionStorage.getItem('authToken') || localStorage.getItem('authToken')
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/admin/orders/${selectedOrder.id}/resend-notification`,
+        {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        }
+      )
+
+      const data = await response.json()
+      if (response.ok) {
+        setNotificationResult(data.notification || null)
+      } else {
+        alert(data.message || 'Failed to resend notification')
+      }
+    } catch (error) {
+      console.error('Failed to resend notification:', error)
+      alert('Failed to resend notification')
+    } finally {
+      setResending(false)
     }
   }
 
@@ -443,9 +485,14 @@ export default function AdminOrdersPage() {
                         </span>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <span className="text-sm text-gray-600">
-                          {order.user_id.substring(0, 8)}...
-                        </span>
+                        {order.customer?.name || order.customer?.email ? (
+                          <div>
+                            <p className="text-sm text-gray-900">{order.customer?.name || '—'}</p>
+                            <p className="text-xs text-gray-500">{order.customer?.email}</p>
+                          </div>
+                        ) : (
+                          <span className="text-sm text-gray-400">{order.user_id.substring(0, 8)}...</span>
+                        )}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <span className="text-sm text-gray-900">
@@ -515,13 +562,23 @@ export default function AdminOrdersPage() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Payment Method</p>
-                  <p className="text-lg font-semibold text-gray-900">{selectedOrder.payment_method}</p>
+                  <p className="text-lg font-semibold text-gray-900">
+                    {selectedOrder.payment_method}
+                    {selectedOrder.payment_gateway && (
+                      <span className="ml-2 text-xs font-medium text-gray-500 uppercase">({selectedOrder.payment_gateway})</span>
+                    )}
+                  </p>
                 </div>
                 <div>
                   <p className="text-sm text-gray-600 mb-1">Payment Status</p>
                   <span className={`inline-flex px-3 py-1 rounded-full text-sm font-medium ${getPaymentStatusColor(selectedOrder.payment_status)}`}>
                     {getPaymentStatusLabel(selectedOrder.payment_status)}
                   </span>
+                </div>
+                <div className="col-span-2">
+                  <p className="text-sm text-gray-600 mb-1">Customer</p>
+                  <p className="text-lg font-semibold text-gray-900">{selectedOrder.customer?.name || 'Unknown'}</p>
+                  <p className="text-sm text-gray-600">{selectedOrder.customer?.email}{selectedOrder.customer?.phone ? ` · ${selectedOrder.customer.phone}` : ''}</p>
                 </div>
               </div>
 
@@ -621,17 +678,47 @@ export default function AdminOrdersPage() {
                     />
                   </div>
 
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Internal Note (not visible to customer)
+                    </label>
+                    <textarea
+                      value={adminNote}
+                      onChange={(e) => setAdminNote(e.target.value)}
+                      placeholder="e.g. called customer, redelivering Thursday"
+                      rows={2}
+                      className="w-full px-4 py-2 border border-gray-300 rounded-[8px] focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    />
+                  </div>
+
+                  {notificationResult && (
+                    <div className={`text-sm rounded-[8px] px-4 py-2 ${notificationResult.error ? 'bg-red-50 text-red-700' : 'bg-blue-50 text-blue-700'}`}>
+                      {notificationResult.error
+                        ? `Notification failed: ${notificationResult.error}`
+                        : `Notification sent — Email: ${notificationResult.emailSent ? 'sent' : 'not sent'}, SMS: ${notificationResult.smsSent ? 'sent' : 'not sent'}`}
+                    </div>
+                  )}
+
                   <div className="flex gap-3">
                     <button
                       onClick={handleUpdateOrder}
-                      disabled={updating || deleting}
+                      disabled={updating || deleting || resending}
                       className="flex-1 px-6 py-3 bg-blue-600 text-white font-semibold rounded-[10px] hover:bg-blue-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed"
                     >
                       {updating ? 'Updating...' : 'Update Order'}
                     </button>
                     <button
+                      onClick={handleResendNotification}
+                      disabled={updating || deleting || resending}
+                      className="px-6 py-3 bg-gray-800 text-white font-semibold rounded-[10px] hover:bg-gray-900 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed inline-flex items-center gap-2"
+                      title="Resend the email/SMS for this order's current status"
+                    >
+                      <FaPaperPlane />
+                      {resending ? 'Sending...' : 'Resend Notification'}
+                    </button>
+                    <button
                       onClick={handleDeleteOrder}
-                      disabled={updating || deleting}
+                      disabled={updating || deleting || resending}
                       className="px-6 py-3 bg-red-600 text-white font-semibold rounded-[10px] hover:bg-red-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed inline-flex items-center gap-2"
                     >
                       <FaTrash />
@@ -640,9 +727,9 @@ export default function AdminOrdersPage() {
                     <button
                       onClick={() => setShowOrderModal(false)}
                       className="px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-[10px] hover:bg-gray-300 transition-colors disabled:cursor-not-allowed"
-                      disabled={updating || deleting}
+                      disabled={updating || deleting || resending}
                     >
-                      Cancel
+                      Close
                     </button>
                   </div>
                 </div>

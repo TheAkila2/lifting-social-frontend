@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { setDomainCookie, getDomainCookie } from '@/lib/domainCookie'
 
 export interface CartItem {
   id: string
@@ -36,21 +37,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([])
   const [mounted, setMounted] = useState(false)
 
-  // Load cart from localStorage on mount (client-side only)
+  // Load cart from localStorage on mount (client-side only). Local storage
+  // is per-origin, so if this origin has nothing but the cross-subdomain
+  // cookie does (e.g. switching between theliftingsocial.com and
+  // store.theliftingsocial.com), fall back to that.
   useEffect(() => {
     setMounted(true)
     if (typeof window !== 'undefined') {
-      const savedCart = localStorage.getItem('cart')
+      const savedCart = localStorage.getItem('cart') || getDomainCookie('cart')
       if (savedCart) {
         setItems(JSON.parse(savedCart))
       }
     }
   }, [])
 
-  // Save cart to localStorage whenever it changes (client-side only)
+  // Save cart to localStorage + the shared domain cookie whenever it changes.
   useEffect(() => {
     if (mounted && typeof window !== 'undefined') {
-      localStorage.setItem('cart', JSON.stringify(items))
+      const serialized = JSON.stringify(items)
+      localStorage.setItem('cart', serialized)
+      setDomainCookie('cart', serialized)
     }
   }, [items, mounted])
 

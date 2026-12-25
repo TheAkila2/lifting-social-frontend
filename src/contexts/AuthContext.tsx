@@ -1,6 +1,7 @@
 'use client'
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react'
+import { setDomainCookie, getDomainCookie, removeDomainCookie } from '@/lib/domainCookie'
 
 interface User {
   id: string
@@ -22,8 +23,26 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api'
 
+// Local storage is per-origin, so a session started on theliftingsocial.com
+// wouldn't otherwise be visible on store.theliftingsocial.com. If local
+// storage is empty but the shared cross-subdomain cookie has a session,
+// hydrate local storage from it so this origin picks it up transparently.
+function hydrateFromDomainCookie() {
+  if (typeof window === 'undefined') return
+  if (localStorage.getItem('authToken')) return
+  const token = getDomainCookie('authToken')
+  const rawUser = getDomainCookie('userData')
+  if (token && rawUser) {
+    localStorage.setItem('authToken', token)
+    localStorage.setItem('userData', rawUser)
+    sessionStorage.setItem('authToken', token)
+    sessionStorage.setItem('userData', rawUser)
+  }
+}
+
 function readStoredUser(): User | null {
   if (typeof window === 'undefined') return null
+  hydrateFromDomainCookie()
   const raw = sessionStorage.getItem('userData') || localStorage.getItem('userData')
   if (!raw) return null
   try {
@@ -38,6 +57,8 @@ function storeSession(user: User, token: string) {
   localStorage.setItem('userData', JSON.stringify(user))
   sessionStorage.setItem('authToken', token)
   sessionStorage.setItem('userData', JSON.stringify(user))
+  setDomainCookie('authToken', token)
+  setDomainCookie('userData', JSON.stringify(user))
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -107,6 +128,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       localStorage.removeItem(key)
       sessionStorage.removeItem(key)
     }
+    removeDomainCookie('authToken')
+    removeDomainCookie('userData')
   }
 
   return (
